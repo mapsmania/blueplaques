@@ -5,269 +5,2129 @@
 <title>Blue Plaque Hunt</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f5fa8">
-<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<style>
-  /* Minimal MapLibre CSS (the full stylesheet isn't needed for this prototype) */
-  .maplibregl-map{position:relative;overflow:hidden}
-  .maplibregl-canvas{position:absolute;left:0;top:0;touch-action:none}
-  .maplibregl-canvas-container.maplibregl-interactive{cursor:grab}
-  .maplibregl-control-container,.maplibregl-canary{display:none}
 
-  :root{--blue:#1f5fa8;--gold:#e0a100;--ink:#1c2430;--bg:#fff;--muted:#6b7684}
-  *{box-sizing:border-box}
-  html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
-  #map{position:absolute;inset:0}
-  .bar{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px;
-    display:flex;gap:8px;align-items:center;pointer-events:none}
-  .bar>*{pointer-events:auto}
-  .pill{background:var(--bg);border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);padding:8px 14px;font-size:14px;font-weight:600}
-  .progress{flex:1;min-width:0}
-  .progress .track{height:6px;background:#dde5ef;border-radius:3px;margin-top:5px;overflow:hidden}
-  .progress .fill{height:100%;width:0;background:var(--gold);transition:width .3s}
-  button{font:inherit;cursor:pointer;border:0}
-  .btn{background:var(--bg);border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);padding:10px 14px;font-weight:600;font-size:14px;color:var(--ink)}
-  .fabs{position:absolute;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;flex-direction:column;gap:8px;align-items:flex-end;transition:bottom .2s}
-  body.sheet-open .fabs{bottom:calc(env(safe-area-inset-bottom,0px) + 250px)}
-  .attrib{position:absolute;left:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 4px);font-size:10px;background:rgba(255,255,255,.8);padding:1px 5px;border-radius:3px}
-  .attrib a{color:inherit}
-  #sheet{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-radius:16px 16px 0 0;
-    box-shadow:0 -4px 16px rgba(0,0,0,.25);padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 16px);
-    transform:translateY(110%);transition:transform .25s;max-width:560px;margin:0 auto}
-  body.sheet-open #sheet{transform:none}
-  #sheet .close{position:absolute;right:10px;top:8px;background:none;font-size:26px;color:var(--muted)}
-  #sheet .badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#e6eef8;color:var(--blue)}
-  #sheet .badge.seen{background:#fff2cc;color:#8a6200}
-  #inscription{font-size:17px;line-height:1.4;margin:10px 28px 8px 0}
-  #dist{font-size:13px;color:var(--muted);margin-bottom:12px;min-height:18px}
-  .row{display:flex;gap:8px;flex-wrap:wrap}
-  .primary{background:var(--blue);color:#fff;border-radius:10px;padding:12px 16px;font-weight:700;flex:1}
-  .primary:disabled{background:#a9b8cc;cursor:not-allowed}
-  .secondary{background:#eef2f7;color:var(--ink);border-radius:10px;padding:12px 14px;font-weight:600}
-  #toast{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 64px);transform:translateX(-50%);background:var(--ink);color:#fff;
-    padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90%;text-align:center}
-  #toast.show{opacity:1}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+
+<style>
+:root {
+  --blue: #1f5fa8;
+  --blue-dark: #17477e;
+  --gold: #e0a100;
+  --ink: #1c2430;
+  --bg: #f4f6f9;
+  --white: #fff;
+  --muted: #6b7684;
+  --border: #e5e9ef;
+  --green: #21865b;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+body { min-height: 100%; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+#app {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ---------- General ---------- */
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.screen.active { display: flex; }
+
+.topbar {
+  background: var(--blue);
+  color: white;
+  padding: calc(env(safe-area-inset-top) + 14px) 18px 16px;
+}
+
+.topbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+
+.subtitle {
+  font-size: 12px;
+  opacity: .8;
+  margin-top: 2px;
+}
+
+.icon-button {
+  background: rgba(255,255,255,.15);
+  color: white;
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-size: 19px;
+}
+
+.primary {
+  background: var(--blue);
+  color: white;
+  border-radius: 10px;
+  padding: 13px 16px;
+  font-weight: 700;
+}
+
+.primary:disabled {
+  background: #a9b8cc;
+  opacity: 1;
+}
+
+.secondary {
+  background: #edf1f6;
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 13px 16px;
+  font-weight: 650;
+}
+
+.full { width: 100%; }
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.035);
+}
+
+.section-title {
+  font-size: 17px;
+  font-weight: 750;
+  margin: 0;
+}
+
+/* ---------- Home screen ---------- */
+
+#homeScreen {
+  flex-direction: column;
+}
+
+.home-content {
+  padding: 16px;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stat {
+  background: white;
+  border-radius: 14px;
+  padding: 17px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.035);
+}
+
+.stat-number {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--blue);
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.progress-card {
+  margin-top: 12px;
+  background: white;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.progress-heading {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.progress-track {
+  height: 9px;
+  background: #e5ebf2;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--gold);
+  transition: width .3s;
+}
+
+.home-actions {
+  display: flex;
+  gap: 9px;
+  margin-top: 13px;
+}
+
+.home-actions button { flex: 1; }
+
+.nearby-section {
+  margin-top: 25px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.plaque-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.plaque-item {
+  background: white;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  box-shadow: 0 2px 7px rgba(0,0,0,.03);
+  cursor: pointer;
+}
+
+.plaque-item:active { background: #edf3fa; }
+
+.plaque-symbol {
+  width: 37px;
+  height: 37px;
+  min-width: 37px;
+  border-radius: 10px;
+  background: #e6eef8;
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+}
+
+.plaque-symbol.seen {
+  background: #fff2cc;
+  color: #986d00;
+}
+
+.plaque-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.plaque-item-title {
+  font-weight: 750;
+  font-size: 14px;
+}
+
+.plaque-item-inscription {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+  margin-top: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.plaque-distance {
+  font-size: 11px;
+  color: var(--blue);
+  white-space: nowrap;
+  font-weight: 700;
+  margin-top: 3px;
+}
+
+.empty-nearby {
+  background: white;
+  padding: 25px 18px;
+  text-align: center;
+  border-radius: 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- Map screen ---------- */
+
+#mapScreen {
+  flex-direction: column;
+  background: white;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.map-header {
+  background: var(--blue);
+  color: white;
+  padding: calc(env(safe-area-inset-top) + 10px) 12px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.map-header-title {
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.map-header button {
+  background: rgba(255,255,255,.15);
+  color: white;
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-weight: 650;
+}
+
+.map-workspace {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+
+#map {
+  width: 100%;
+  height: 45vh;
+  min-height: 300px;
+  flex: none;
+  background: #e5e5e5;
+}      
+
+.map-panel {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 17px;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 20px);
+  background: white;
+}
+
+.map-panel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 9px;
+  background: #e6eef8;
+  color: var(--blue);
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.badge.seen {
+  background: #fff2cc;
+  color: #8a6200;
+}
+
+#mapPlaqueTitle {
+  font-size: 21px;
+  font-weight: 800;
+  margin: 12px 0 5px;
+  line-height: 1.25;
+}
+
+#mapInscription {
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 15px 0;
+  white-space: pre-line;
+}
+
+#mapDistance {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 13px;
+  min-height: 18px;
+}
+
+.checkin-actions {
+  display: flex;
+  gap: 9px;
+}
+
+.checkin-actions button { flex: 1; }
+
+.map-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 17px;
+  font-size: 12px;
+}
+
+.text-button {
+  background: none;
+  color: var(--blue);
+  font-weight: 700;
+  padding: 5px 0;
+}
+
+.maplibregl-ctrl-attrib {
+  font-size: 9px !important;
+}
+
+/* ---------- Photos ---------- */
+
+[hidden] { display: none !important; }
+
+.plaque-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.plaque-head-text { flex: 1; min-width: 0; }
+
+.plaque-head #mapPlaqueTitle { margin: 0 0 3px; }
+
+.thumb, .plaque-thumb {
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #e6eef8;
+}
+
+.plaque-thumb { width: 52px; height: 52px; min-width: 52px; }
+
+.plaque-item-address {
+  font-size: 12px;
+  color: var(--blue);
+  margin-top: 2px;
+}
+
+.detail-photo { margin: 18px 0 0; }
+
+.detail-photo img {
+  display: block;
+  max-width: 100%;
+  max-height: 340px;
+  border-radius: 12px;
+  background: #e6eef8;
+}
+
+.detail-photo figcaption {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.source-link {
+  display: inline-block;
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+/* ---------- Detail screen ---------- */
+
+#detailScreen {
+  flex-direction: column;
+}
+
+.detail-header {
+  background: var(--blue);
+  color: white;
+  padding: calc(env(safe-area-inset-top) + 12px) 16px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.back-button {
+  background: rgba(255,255,255,.15);
+  color: white;
+  padding: 9px 13px;
+  border-radius: 9px;
+  font-size: 17px;
+}
+
+.detail-content {
+  padding: 22px 18px;
+  max-width: 700px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+#detailTitle {
+  font-size: 27px;
+  font-weight: 850;
+  line-height: 1.2;
+  margin: 15px 0;
+}
+
+#detailInscription {
+  font-size: 18px;
+  line-height: 1.65;
+  white-space: pre-line;
+  margin: 20px 0;
+}
+
+.detail-status {
+  background: white;
+  border-radius: 14px;
+  padding: 17px;
+  margin-top: 22px;
+}
+
+.detail-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+/* ---------- Toast ---------- */
+
+#toast {
+  position: fixed;
+  z-index: 100;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 22px);
+  transform: translate(-50%, 20px);
+  background: var(--ink);
+  color: white;
+  border-radius: 10px;
+  padding: 12px 17px;
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition: .25s;
+  max-width: 90%;
+  text-align: center;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- Desktop ---------- */
+
+@media (min-width: 760px) {
+
+  .topbar { padding: 20px 30px; }
+
+  .home-content {
+    padding: 25px 30px;
+  }
+
+  .stats { gap: 16px; }
+
+  .stat { padding: 22px; }
+
+  .stat-number { font-size: 38px; }
+
+  .home-actions { max-width: 500px; }
+
+  .map-header { padding: 12px 20px; }
+
+  .map-workspace {
+    flex-direction: row;
+    min-height: 0;
+  }
+
+  #map {
+    height: auto;
+    min-height: 0;
+    flex: 1;
+  }
+
+  .map-panel {
+    flex: none;
+    width: 380px;
+    max-width: 42%;
+    padding: 25px;
+    border-left: 1px solid var(--border);
+  }
+
+  #mapPlaqueTitle { font-size: 24px; }
+
+  #detailScreen .detail-content { padding-top: 35px; }
+
+  #detailTitle { font-size: 34px; }
+}
+
 </style>
 </head>
+
 <body>
-<div id="map"></div>
+<div id="app">
 
-<div class="bar">
-  <div class="pill progress">
-    <div id="count">Loading plaques…</div>
-    <div class="track"><div class="fill" id="fill"></div></div>
-  </div>
-  <button class="btn" id="filter">All</button>
+  <!-- HOME VIEW -->
+
+  <section id="homeScreen" class="screen active">
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div>
+          <div class="brand">Blue Plaque Hunt</div>
+          <div class="subtitle">Discover London's history</div>
+        </div>
+        <button class="icon-button" id="homeLocate" aria-label="Locate me">📍</button>
+      </div>
+    </header>
+
+    <main class="home-content">
+
+      <div class="stats">
+
+        <div class="stat">
+          <div class="stat-number" id="seenCount">0</div>
+          <div class="stat-label">Plaques discovered</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-number" id="remainingCount">0</div>
+          <div class="stat-label">Still to discover</div>
+        </div>
+
+      </div>
+
+      <div class="progress-card">
+
+        <div class="progress-heading">
+          <span>Your progress</span>
+          <span id="progressPercent">0%</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+      </div>
+
+      <div class="home-actions">
+        <button class="primary" id="openMap">🗺 Explore map</button>
+        <button class="secondary" id="findNearest">📍 Find me</button>
+      </div>
+
+      <section class="nearby-section">
+
+        <div class="section-heading">
+          <h2 class="section-title">Nearby plaques</h2>
+          <span class="muted" id="nearbySubtitle">Waiting for location</span>
+        </div>
+
+        <div id="nearbyList" class="plaque-list">
+          <div class="empty-nearby">
+            Enable your location to discover the nearest blue plaques.
+            <br><br>
+            Your location is only used to calculate distances and verify visits.
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+  </section>
+
+
+  <!-- MAP VIEW -->
+
+  <section id="mapScreen" class="screen">
+
+    <header class="map-header">
+      <button id="mapBack">← Back</button>
+      <div class="map-header-title">Explore London</div>
+      <button id="mapFilter">All</button>
+    </header>
+
+    <div class="map-workspace">
+
+      <div id="map"></div>
+
+      <div class="map-panel">
+
+        <div class="map-panel-top">
+          <span class="badge" id="mapBadge">Select a plaque</span>
+          <span class="muted" id="mapDistance"></span>
+        </div>
+
+        <div class="plaque-head">
+          <img id="mapThumb" class="thumb" alt="" hidden>
+          <div class="plaque-head-text">
+            <div id="mapPlaqueTitle">Welcome to Blue Plaque Hunt</div>
+            <div class="muted" id="mapAddress"></div>
+          </div>
+        </div>
+
+        <div id="mapInscription">
+          Select a blue marker on the map to read its plaque inscription.
+        </div>
+
+        <div class="checkin-actions">
+          <button class="primary" id="mapCheckin" disabled>Check in</button>
+          <button class="secondary" id="mapManual" disabled>Mark seen manually</button>
+        </div>
+
+        <div class="map-footer">
+          <button class="text-button" id="mapDetail">Read full inscription →</button>
+          <button class="text-button" id="mapNearest">Nearest unseen →</button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- DETAIL VIEW -->
+
+  <section id="detailScreen" class="screen">
+
+    <header class="detail-header">
+      <button class="back-button" id="detailBack">←</button>
+      <div>
+        <div style="font-weight:750">Plaque details</div>
+        <div style="font-size:11px;opacity:.8">Blue Plaque Hunt</div>
+      </div>
+    </header>
+
+    <main class="detail-content">
+
+      <span class="badge" id="detailBadge">Not seen yet</span>
+
+      <h1 id="detailTitle">Plaque</h1>
+
+      <div class="muted" id="detailAddress"></div>
+
+      <figure class="detail-photo" id="detailPhotoWrap" hidden>
+        <img id="detailPhoto" alt="">
+        <figcaption id="detailPhotoCredit"></figcaption>
+      </figure>
+
+      <div class="muted" id="detailDistance"></div>
+
+      <div id="detailInscription"></div>
+
+      <a id="detailLink" class="source-link" target="_blank" rel="noopener" hidden>View on Open Plaques →</a>
+
+      <div class="detail-status">
+
+        <strong>Discovery status</strong>
+
+        <div class="muted" id="detailStatusText" style="margin-top:6px">
+          You haven't discovered this plaque yet.
+        </div>
+
+        <div class="detail-actions">
+          <button class="primary" id="detailCheckin">Check in</button>
+          <button class="secondary" id="detailManual">Mark seen manually</button>
+          <button class="secondary" id="detailShowMap">Show on map</button>
+        </div>
+
+      </div>
+
+    </main>
+
+  </section>
+
 </div>
 
-<div class="fabs">
-  <button class="btn" id="nearest">Nearest unseen</button>
-  <button class="btn" id="locate">📍 Locate me</button>
-</div>
-
-<div class="attrib">© <a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></div>
-
-<div id="sheet" role="dialog" aria-live="polite">
-  <button class="close" id="close" aria-label="Close">×</button>
-  <span class="badge" id="badge">Not seen yet</span>
-  <p id="inscription"></p>
-  <div id="dist"></div>
-  <div class="row">
-    <button class="primary" id="checkin">Check in</button>
-    <button class="secondary" id="manual">Mark seen manually</button>
-  </div>
-</div>
 <div id="toast"></div>
 
+
 <script>
-const PLAQUES_URL = 'https://mapsmania.github.io/blueplaques/plaques.json';
-const STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
+
+// ======================================================
+// CONFIGURATION
+// ======================================================
+
+const PLAQUES_URL =
+  'https://mapsmania.github.io/blueplaques/plaques.json';
+
+const STYLE_URL =
+  'https://tiles.openfreemap.org/styles/positron'; 
+
 const STORE_KEY = 'blueplaques.checkins.v1';
-const BASE_RADIUS_M = 50;   // check-in radius, relaxed by GPS accuracy (capped)
 
-// ---------- State ----------
-let features = [];           // all valid plaque features
-let checkins = load();       // { [id]: { ts, verified } }
-let filterMode = 'all';      // all | unseen | seen
-let selected = null;         // selected feature
-let user = null;             // { lng, lat, acc }
+const BASE_RADIUS_M = 50;
+const NEARBY_LIMIT = 5;
+
+
+// ======================================================
+// APPLICATION STATE
+// ======================================================
+
+let features = [];
+let checkins = loadCheckins();
+
+let selected = null;
+let user = null;
+
+let filterMode = 'all';
+
+let map = null;
 let mapReady = false;
+let mapInitialized = false;
 
-function load(){ try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch(e){ return {}; } }
-function save(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(checkins)); } catch(e){ toast('Could not save progress'); } }
+let watchId = null;
+let currentView = 'home';
+let previousView = 'home';
 
 const $ = id => document.getElementById(id);
-function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('show'),2600); }
 
-function haversine(lng1,lat1,lng2,lat2){
-  const R=6371000, rad=Math.PI/180, dLat=(lat2-lat1)*rad, dLng=(lng2-lng1)*rad;
-  const a=Math.sin(dLat/2)**2+Math.cos(lat1*rad)*Math.cos(lat2*rad)*Math.sin(dLng/2)**2;
-  return 2*R*Math.asin(Math.sqrt(a));
-}
 
-// ---------- Map ----------
-const map = new maplibregl.Map({
-  container:'map', style:STYLE_URL, center:[-0.1276,51.5072], zoom:11,
-  attributionControl:false, maxZoom:19
-});
+// ======================================================
+// STORAGE
+// ======================================================
 
-map.on('load', async () => {
-  map.addSource('plaques', {
-    type:'geojson', data:{type:'FeatureCollection',features:[]},
-    cluster:true, clusterRadius:45, clusterMaxZoom:14
-  });
-  map.addSource('me', {type:'geojson', data:{type:'FeatureCollection',features:[]}});
+function loadCheckins() {
 
-  map.addLayer({id:'clusters',type:'circle',source:'plaques',filter:['has','point_count'],
-    paint:{'circle-color':'#1f5fa8','circle-opacity':.85,'circle-stroke-color':'#fff','circle-stroke-width':2,
-      'circle-radius':['step',['get','point_count'],16,50,20,250,26]}});
-  map.addLayer({id:'cluster-count',type:'symbol',source:'plaques',filter:['has','point_count'],
-    layout:{'text-field':['get','point_count_abbreviated'],'text-font':['Noto Sans Regular'],'text-size':12},
-    paint:{'text-color':'#fff'}});
-  map.addLayer({id:'points',type:'circle',source:'plaques',filter:['!',['has','point_count']],
-    paint:{'circle-radius':['interpolate',['linear'],['zoom'],11,5,17,10],
-      'circle-color':['case',['get','seen'],'#e0a100','#1f5fa8'],
-      'circle-stroke-color':'#fff','circle-stroke-width':2}});
-  map.addLayer({id:'me-halo',type:'circle',source:'me',
-    paint:{'circle-radius':['get','r'],'circle-color':'#4285f4','circle-opacity':.15,'circle-pitch-alignment':'map'}});
-  map.addLayer({id:'me-dot',type:'circle',source:'me',
-    paint:{'circle-radius':7,'circle-color':'#4285f4','circle-stroke-color':'#fff','circle-stroke-width':3}});
-
-  map.on('click','clusters', async e => {
-    const f = map.queryRenderedFeatures(e.point,{layers:['clusters']})[0];
-    const zoom = await map.getSource('plaques').getClusterExpansionZoom(f.properties.cluster_id);
-    map.easeTo({center:f.geometry.coordinates, zoom:zoom+0.5});
-  });
-  map.on('click','points', e => select(e.features[0].properties.id));
-  map.on('click', e => { if(!map.queryRenderedFeatures(e.point,{layers:['points','clusters']}).length) closeSheet(); });
-  ['clusters','points'].forEach(l=>{
-    map.on('mouseenter',l,()=>map.getCanvas().style.cursor='pointer');
-    map.on('mouseleave',l,()=>map.getCanvas().style.cursor='');
-  });
-
-  mapReady = true;
-  refreshSource();
-});
-
-async function loadPlaques(){
   try {
-    const res = await fetch(PLAQUES_URL);
-    const json = await res.json();
-    features = (json.features || []).filter(f => {
-      const c = f.geometry && f.geometry.coordinates;
-      return c && isFinite(c[0]) && isFinite(c[1]) && f.properties && f.properties.id != null;
-    });
-    refreshSource();
-  } catch(e){
-    $('count').textContent = 'Could not load plaques';
-    toast('Failed to load plaque data');
+    return JSON.parse(localStorage.getItem(STORE_KEY)) || {};
+  } catch(e) {
+    return {};
   }
+
 }
 
-function refreshSource(){
+function saveCheckins() {
+
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(checkins));
+  } catch(e) {
+    toast('Could not save your progress');
+  }
+
+}
+
+
+// ======================================================
+// UTILITIES
+// ======================================================
+
+function toast(message) {
+
+  const t = $('toast');
+
+  t.textContent = message;
+  t.classList.add('show');
+
+  clearTimeout(toast.timer);
+
+  toast.timer = setTimeout(() => {
+    t.classList.remove('show');
+  }, 2600);
+
+}
+
+
+function haversine(lng1, lat1, lng2, lat2) {
+
+  const R = 6371000;
+  const rad = Math.PI / 180;
+
+  const dLat = (lat2-lat1)*rad;
+  const dLng = (lng2-lng1)*rad;
+
+  const a =
+    Math.sin(dLat/2)**2 +
+    Math.cos(lat1*rad) *
+    Math.cos(lat2*rad) *
+    Math.sin(dLng/2)**2;
+
+  return 2*R*Math.asin(Math.sqrt(a));
+
+}
+
+
+function distanceTo(feature) {
+
+  if (!user || !feature) return null;
+
+  const [lng, lat] = feature.geometry.coordinates;
+
+  return haversine(user.lng, user.lat, lng, lat);
+
+}
+
+
+function allowedRadius() {
+
+  if (!user) return BASE_RADIUS_M;
+
+  return BASE_RADIUS_M + Math.min(user.acc, 50);
+
+}
+
+
+function isSeen(feature) {
+
+  return !!checkins[feature.properties.id];
+
+}
+
+
+function getInscription(feature) {
+
+  return feature?.properties?.inscription || '(No inscription available)';
+
+}
+
+
+// Name shown as the heading: the person/subject on the plaque,
+// falling back to the first line of the inscription.
+
+function getTitle(feature) {
+
+  const p = feature?.properties || {};
+
+  if (p.name) return p.name;
+
+  const firstLine = getInscription(feature).split(/\r?\n/)[0].trim();
+
+  if (!firstLine) return 'Unknown plaque';
+
+  return firstLine.length > 65
+    ? firstLine.substring(0, 62) + '...'
+    : firstLine;
+
+}
+
+
+function decodeEntities(text) {
+
+  const t = document.createElement('textarea');
+  t.innerHTML = text;
+  return t.value;
+
+}
+
+
+// Convert one Open Plaques record into the GeoJSON-style feature
+// the rest of the app uses. Returns null for unusable records.
+
+function normalisePlaque(p) {
+
+  if (!p || p.id == null || p.latitude == null || p.longitude == null) {
+    return null;
+  }
+
+  const lat = Number(p.latitude);
+  const lng = Number(p.longitude);
+
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+
+  if (p.is_current === false) return null;
+
+  const photo = (p.photos && p.photos[0]) || {};
+
+  const people = (p.people || [])
+    .map(x => x.full_name)
+    .filter(Boolean);
+
+  const name =
+    p.subjects ||
+    people.join(', ') ||
+    (p.title || '').replace(/\s+(blue\s+)?plaque$/i, '');
+
+  return {
+
+    type: 'Feature',
+
+    geometry: {
+      type: 'Point',
+      coordinates: [lng, lat]
+    },
+
+    properties: {
+      id: p.id,
+      inscription: p.inscription || '',
+      name: name,
+      address: p.address || '',
+      thumbnail: p.thumbnail_url || photo.thumbnail_url || '',
+      credit: decodeEntities(photo.attribution || ''),
+      uri: p.uri || ''
+    }
+
+  };
+
+}
+
+
+// Show or hide an <img>; optionally request a larger Wikimedia width.
+
+function setPhoto(img, url, width) {
+
+  if (!url) {
+    img.hidden = true;
+    img.removeAttribute('src');
+    return;
+  }
+
+  img.hidden = false;
+  img.onerror = () => { img.hidden = true; };
+  img.src = width ? url.replace(/width=\d+/, 'width=' + width) : url;
+
+}
+
+
+function formatDistance(distance) {
+
+  if (distance == null) return 'Distance unavailable';
+
+  return distance < 1000
+    ? Math.round(distance) + ' m away'
+    : (distance/1000).toFixed(1) + ' km away';
+
+}
+
+
+// ======================================================
+// VIEW NAVIGATION
+// ======================================================
+
+function showView(view) {
+
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
+  });
+
+  $(view + 'Screen').classList.add('active');
+
+  currentView = view;
+
+  if (view === 'map') {
+
+    initializeMap();
+
+    // Map needs resizing after becoming visible.
+
+    setTimeout(() => {
+      if (map) map.resize();
+    }, 100);
+
+    if (selected) renderMapPanel();
+
+  }
+
+  if (view === 'home') {
+    renderHome();
+  }
+
+  if (view === 'detail') {
+    renderDetail();
+  }
+
+}
+
+
+$('openMap').onclick = () => {
+  showView('map');
+};
+
+$('mapBack').onclick = () => {
+  showView('home');
+};
+
+$('detailBack').onclick = () => {
+  showView(previousView);
+};
+
+$('mapDetail').onclick = () => {
+
+  if (!selected) {
+    toast('Select a plaque first');
+    return;
+  }
+
+  previousView = 'map';
+  showView('detail');
+
+};
+
+$('detailShowMap').onclick = () => {
+  showView('map');
+};
+
+
+// ======================================================
+// LOAD PLAQUE DATA
+// ======================================================
+
+async function loadPlaques() {
+  try {
+    console.log('Starting plaque data load:', PLAQUES_URL);
+
+    const response = await fetch(PLAQUES_URL);
+    console.log('Fetch response:', response.status, response.ok);
+
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+
+    const json = await response.json();
+
+    console.log('JSON received:', json);
+    console.log('Is array:', Array.isArray(json));
+
+    let list = [];
+    if (Array.isArray(json)) list = json;
+    else if (json.id != null) list = [json];
+    else if (Array.isArray(json.plaques)) list = json.plaques;
+    else if (Array.isArray(json.features)) list = json.features;
+    else if (Array.isArray(json.data)) list = json.data;
+
+    console.log('Records found:', list.length);
+
+    features = list.map(normalisePlaque).filter(Boolean);
+
+    console.log('Valid plaque features:', features.length);
+
+    updateProgress();
+    renderHome();
+    if (mapReady) refreshMapSource();
+
+  } catch(e) {
+    console.error('Plaque loading failed:', e);
+    toast('Failed to load plaques');
+  }
+}
+    
+// ======================================================
+// PROGRESS
+// ======================================================
+
+function updateProgress() {
+
+  const total = features.length;
+
+  const seen = features.filter(isSeen).length;
+
+  const remaining = total - seen;
+
+  const percent = total ? seen/total*100 : 0;
+
+  $('seenCount').textContent = seen.toLocaleString();
+
+  $('remainingCount').textContent = remaining.toLocaleString();
+
+  $('progressPercent').textContent = percent.toFixed(1) + '%';
+
+  $('progressFill').style.width = percent + '%';
+
+}
+
+
+// ======================================================
+// HOME VIEW
+// ======================================================
+
+function renderHome() {
+
   updateProgress();
-  if(!mapReady) return;
+
+  if (!features.length) return;
+
+  if (!user) {
+
+    $('nearbySubtitle').textContent = 'Location not enabled';
+
+    $('nearbyList').innerHTML = `
+      <div class="empty-nearby">
+        <div style="font-size:28px;margin-bottom:10px">📍</div>
+        <strong>Find plaques near you</strong>
+        <p>Enable your location to see the nearest undiscovered plaques.</p>
+        <button class="primary" id="enableLocation">Find plaques near me</button>
+      </div>
+    `;
+
+    $('enableLocation').onclick = startLocating;
+
+    return;
+
+  }
+
+  const nearest = features
+    .filter(f => !isSeen(f))
+    .map(f => ({
+      feature: f,
+      distance: distanceTo(f)
+    }))
+    .sort((a,b) => a.distance-b.distance)
+    .slice(0, NEARBY_LIMIT);
+
+  $('nearbySubtitle').textContent =
+    'Within your area';
+
+  if (!nearest.length) {
+
+    $('nearbyList').innerHTML =
+      '<div class="empty-nearby">Congratulations! You have discovered every plaque. 🏆</div>';
+
+    return;
+
+  }
+
+  $('nearbyList').innerHTML = '';
+
+  nearest.forEach(item => {
+
+    const f = item.feature;
+
+    const el = document.createElement('div');
+
+    el.className = 'plaque-item';
+
+    const makeSymbol = () => {
+      const d = document.createElement('div');
+      d.className = 'plaque-symbol';
+      d.textContent = '★';
+      return d;
+    };
+
+    let symbol;
+
+    if (f.properties.thumbnail) {
+      symbol = document.createElement('img');
+      symbol.className = 'plaque-thumb';
+      symbol.loading = 'lazy';
+      symbol.alt = '';
+      symbol.src = f.properties.thumbnail;
+      symbol.onerror = () => symbol.replaceWith(makeSymbol());
+    } else {
+      symbol = makeSymbol();
+    }
+
+    const content = document.createElement('div');
+    content.className = 'plaque-item-content';
+
+    const title = document.createElement('div');
+    title.className = 'plaque-item-title';
+    title.textContent = getTitle(f);
+
+    const inscription = document.createElement('div');
+    inscription.className = 'plaque-item-inscription';
+    inscription.textContent = getInscription(f);
+
+    content.append(title);
+
+    if (f.properties.address) {
+      const address = document.createElement('div');
+      address.className = 'plaque-item-address';
+      address.textContent = f.properties.address;
+      content.append(address);
+    }
+
+    content.append(inscription);
+
+    const distance = document.createElement('div');
+    distance.className = 'plaque-distance';
+    distance.textContent = formatDistance(item.distance);
+
+    el.append(symbol, content, distance);
+
+    el.onclick = () => {
+
+      selected = f;
+      previousView = 'home';
+
+      showView('detail');
+
+    };
+
+    $('nearbyList').appendChild(el);
+
+  });
+
+}
+
+
+// ======================================================
+// MAP INITIALISATION
+// ======================================================
+
+function initializeMap() {
+
+  if (mapInitialized) return;
+
+  mapInitialized = true;
+
+  map = new maplibregl.Map({
+
+    container: 'map',
+
+    style: STYLE_URL,
+
+    center: [-0.1276, 51.5072],
+
+    zoom: 11,
+
+    maxZoom: 19,
+
+    attributionControl: false
+
+  });
+
+  map.on('load', () => {
+    map.resize();
+  
+
+    map.addSource('plaques', {
+
+      type: 'geojson',
+
+      data: {
+        type: 'FeatureCollection',
+        features: []
+      },
+
+      cluster: true,
+      clusterRadius: 45,
+      clusterMaxZoom: 14
+
+    });
+
+    map.addSource('me', {
+
+      type: 'geojson',
+
+      data: {
+        type: 'FeatureCollection',
+        features: []
+      }
+
+    });
+
+
+    // Clusters
+
+    map.addLayer({
+
+      id: 'clusters',
+
+      type: 'circle',
+
+      source: 'plaques',
+
+      filter: ['has', 'point_count'],
+
+      paint: {
+
+        'circle-color': '#1f5fa8',
+
+        'circle-opacity': .9,
+
+        'circle-stroke-color': '#fff',
+
+        'circle-stroke-width': 2,
+
+        'circle-radius': [
+          'step',
+          ['get', 'point_count'],
+          16,
+          50, 20,
+          250, 26
+        ]
+
+      }
+
+    });
+
+
+    map.addLayer({
+
+      id: 'cluster-count',
+
+      type: 'symbol',
+
+      source: 'plaques',
+
+      filter: ['has', 'point_count'],
+
+      layout: {
+  'text-field': ['get', 'point_count_abbreviated'],
+  'text-font': ['Noto Sans Regular'],
+  'text-size': 12
+},
+
+      paint: {
+        'text-color': '#fff'
+      }
+
+    });
+
+
+    // Individual plaque markers
+
+    map.addLayer({
+
+      id: 'points',
+
+      type: 'circle',
+
+      source: 'plaques',
+
+      filter: ['!', ['has', 'point_count']],
+
+      paint: {
+
+        'circle-radius': [
+          'interpolate',
+          ['linear'],
+          ['zoom'],
+          11, 5,
+          17, 10
+        ],
+
+        'circle-color': [
+          'case',
+          ['get', 'seen'],
+          '#e0a100',
+          '#1f5fa8'
+        ],
+
+        'circle-stroke-color': '#fff',
+
+        'circle-stroke-width': 2
+
+      }
+
+    });
+
+
+    // User location
+
+    map.addLayer({
+
+      id: 'me-halo',
+
+      type: 'circle',
+
+      source: 'me',
+
+      paint: {
+
+        'circle-radius': ['get', 'r'],
+
+        'circle-color': '#4285f4',
+
+        'circle-opacity': .15
+
+      }
+
+    });
+
+
+    map.addLayer({
+
+      id: 'me-dot',
+
+      type: 'circle',
+
+      source: 'me',
+
+      paint: {
+
+        'circle-radius': 7,
+
+        'circle-color': '#4285f4',
+
+        'circle-stroke-color': '#fff',
+
+        'circle-stroke-width': 3
+
+      }
+
+    });
+
+
+    // Cluster click
+
+    map.on('click', 'clusters', async e => {
+
+      const feature = map.queryRenderedFeatures(e.point, {
+        layers: ['clusters']
+      })[0];
+
+      const zoom = await map
+        .getSource('plaques')
+        .getClusterExpansionZoom(feature.properties.cluster_id);
+
+      map.easeTo({
+        center: feature.geometry.coordinates,
+        zoom: zoom + .5
+      });
+
+    });
+
+
+    // Individual marker click
+
+    map.on('click', 'points', e => {
+
+      const id = e.features[0].properties.id;
+
+      selectPlaque(id);
+
+    });
+
+
+    // Background click
+
+    map.on('click', e => {
+
+      const found = map.queryRenderedFeatures(e.point, {
+        layers: ['points', 'clusters']
+      });
+
+      if (!found.length) {
+        // Keep the current plaque selection.
+      }
+
+    });
+
+
+    ['clusters','points'].forEach(layer => {
+
+      map.on('mouseenter', layer, () => {
+        map.getCanvas().style.cursor = 'pointer';
+      });
+
+      map.on('mouseleave', layer, () => {
+        map.getCanvas().style.cursor = '';
+      });
+
+    });
+
+
+    map.addControl(
+      new maplibregl.NavigationControl(),
+      'bottom-right'
+    );
+
+    map.addControl(
+      new maplibregl.AttributionControl({
+        compact: true
+      }),
+      'bottom-left'
+    );
+
+
+    mapReady = true;
+
+    refreshMapSource();
+
+    updateMapLocation();
+
+    // Select nearest unseen plaque if location is available.
+
+    if (!selected && user) {
+      selectNearest(true);
+    }
+
+  });
+
+  map.on('error', e => {
+    console.warn('Map error:', e.error || e);
+  });
+
+}
+
+
+// ======================================================
+// MAP DATA
+// ======================================================
+
+function refreshMapSource() {
+
+  if (!mapReady || !features.length) return;
+
   const shown = features.filter(f => {
-    const s = !!checkins[f.properties.id];
-    return filterMode==='all' || (filterMode==='seen')===s;
-  }).map(f => ({type:'Feature', geometry:{type:'Point',coordinates:f.geometry.coordinates},
-    properties:{id:f.properties.id, seen:!!checkins[f.properties.id]}}));
-  map.getSource('plaques').setData({type:'FeatureCollection',features:shown});
+
+    const seen = isSeen(f);
+
+    return filterMode === 'all' ||
+      (filterMode === 'seen') === seen;
+
+  }).map(f => ({
+
+    type: 'Feature',
+
+    geometry: f.geometry,
+
+    properties: {
+
+      id: f.properties.id,
+
+      seen: isSeen(f)
+
+    }
+
+  }));
+
+  map.getSource('plaques').setData({
+
+    type: 'FeatureCollection',
+
+    features: shown
+
+  });
+
+  updateProgress();
+
 }
 
-function updateProgress(){
-  const total = features.length, seen = features.filter(f=>checkins[f.properties.id]).length;
-  if(total){
-    $('count').textContent = `${seen} of ${total.toLocaleString()} plaques seen`;
-    $('fill').style.width = (seen/total*100)+'%';
+
+function selectPlaque(id) {
+
+  selected = features.find(f =>
+    String(f.properties.id) === String(id)
+  );
+
+  if (!selected) return;
+
+  renderMapPanel();
+
+  // Keep the selected plaque in view.
+
+  if (mapReady) {
+
+    map.easeTo({
+
+      center: selected.geometry.coordinates,
+
+      duration: 500
+
+    });
+
   }
+
 }
 
-// ---------- Sheet / check-in ----------
-function select(id){
-  selected = features.find(f => String(f.properties.id)===String(id));
-  if(!selected) return;
-  $('inscription').textContent = selected.properties.inscription || '(No inscription)';
-  document.body.classList.add('sheet-open');
-  renderSheet();
-}
-function closeSheet(){ document.body.classList.remove('sheet-open'); selected=null; }
 
-function distanceToSelected(){
-  if(!user||!selected) return null;
-  const [lng,lat]=selected.geometry.coordinates;
-  return haversine(user.lng,user.lat,lng,lat);
-}
-function allowedRadius(){ return BASE_RADIUS_M + Math.min(user?user.acc:0, 50); }
+function renderMapPanel() {
 
-function renderSheet(){
-  if(!selected) return;
+  if (!selected) return;
+
   const seen = checkins[selected.properties.id];
-  const badge = $('badge');
-  badge.className = 'badge'+(seen?' seen':'');
-  badge.textContent = seen ? (seen.verified?'✓ Checked in':'✓ Marked seen')+' · '+new Date(seen.ts).toLocaleDateString('en-GB') : 'Not seen yet';
 
-  const d = distanceToSelected(), btn=$('checkin');
-  if(d==null){ $('dist').textContent='Tap “Locate me” to enable proximity check-in.'; btn.disabled=true; }
-  else {
-    const near = d <= allowedRadius();
-    $('dist').textContent = `You are ${d<1000?Math.round(d)+' m':(d/1000).toFixed(1)+' km'} away (GPS ±${Math.round(user.acc)} m)` + (near?' — close enough!':'');
-    btn.disabled = !near;
+  $('mapPlaqueTitle').textContent = getTitle(selected);
+
+  $('mapAddress').textContent = selected.properties.address;
+
+  $('mapThumb').alt = getTitle(selected);
+
+  setPhoto($('mapThumb'), selected.properties.thumbnail);
+
+  $('mapInscription').textContent = getInscription(selected);
+
+  $('mapBadge').textContent = seen
+    ? (seen.verified ? '✓ Checked in' : '✓ Marked seen')
+    : 'Not seen yet';
+
+  $('mapBadge').className =
+    'badge' + (seen ? ' seen' : '');
+
+  renderDistance();
+
+  $('mapCheckin').textContent =
+    seen ? 'Checked in ✓' : 'Check in';
+
+  $('mapCheckin').disabled =
+    !!seen || !isWithinRadius();
+
+  $('mapManual').disabled = !!seen;
+
+}
+
+
+function renderDistance() {
+
+  const d = distanceTo(selected);
+
+  if (!user) {
+
+    $('mapDistance').textContent =
+      'Enable location to check your distance';
+
+    return;
+
   }
-  btn.textContent = seen ? 'Checked in ✓' : 'Check in';
-  if(seen) btn.disabled = true;
-  $('manual').style.display = seen ? 'none' : '';
+
+  $('mapDistance').textContent =
+    formatDistance(d) +
+    ' · GPS ±' + Math.round(user.acc) + ' m';
+
+  $('mapCheckin').disabled =
+    isSeen(selected) || !isWithinRadius();
+
 }
 
-function doCheckin(verified){
-  if(!selected) return;
-  checkins[selected.properties.id] = {ts:Date.now(), verified};
-  save(); refreshSource(); renderSheet();
-  toast(verified ? '🎉 Plaque found!' : 'Marked as seen');
-}
-$('checkin').onclick = () => doCheckin(true);
-$('manual').onclick = () => doCheckin(false);
-$('close').onclick = closeSheet;
 
-// ---------- Geolocation ----------
-let watchId = null;
-function startLocating(){
-  if(!navigator.geolocation){ toast('Geolocation not supported'); return; }
-  if(watchId!=null) { if(user) map.flyTo({center:[user.lng,user.lat],zoom:Math.max(map.getZoom(),16)}); return; }
+function isWithinRadius() {
+
+  if (!user || !selected) return false;
+
+  const d = distanceTo(selected);
+
+  return d != null && d <= allowedRadius();
+
+}
+
+
+// ======================================================
+// MAP FILTER
+// ======================================================
+
+$('mapFilter').onclick = () => {
+
+  const order = ['all', 'unseen', 'seen'];
+
+  const labels = {
+    all: 'All',
+    unseen: 'Unseen',
+    seen: 'Seen'
+  };
+
+  filterMode =
+    order[(order.indexOf(filterMode)+1)%order.length];
+
+  $('mapFilter').textContent = labels[filterMode];
+
+  refreshMapSource();
+
+};
+
+
+// ======================================================
+// MAP CHECK-IN
+// ======================================================
+
+function doCheckin(verified) {
+
+  if (!selected) return;
+
+  if (verified && !isWithinRadius()) {
+
+    toast('You need to be closer to the plaque');
+
+    return;
+
+  }
+
+  checkins[selected.properties.id] = {
+
+    ts: Date.now(),
+
+    verified: verified
+
+  };
+
+  saveCheckins();
+
+  updateProgress();
+
+  refreshMapSource();
+
+  renderMapPanel();
+
+  renderDetail();
+
+  renderHome();
+
+  toast(
+    verified
+      ? '🎉 Plaque discovered!'
+      : 'Plaque marked as seen'
+  );
+
+}
+
+
+$('mapCheckin').onclick = () => {
+
+  if (!user) {
+    startLocating();
+    toast('Finding your location');
+    return;
+  }
+
+  doCheckin(true);
+
+};
+
+$('mapManual').onclick = () => doCheckin(false);
+
+$('detailCheckin').onclick = () => {
+
+  if (!user) {
+    startLocating();
+    toast('Finding your location');
+    return;
+  }
+
+  doCheckin(true);
+
+};
+
+$('detailManual').onclick = () => doCheckin(false);
+
+
+// ======================================================
+// DETAIL VIEW
+// ======================================================
+
+function renderDetail() {
+
+  if (!selected) return;
+
+  const seen = checkins[selected.properties.id];
+
+  $('detailTitle').textContent = getTitle(selected);
+
+  $('detailAddress').textContent = selected.properties.address;
+
+  $('detailPhoto').alt = getTitle(selected);
+
+  setPhoto($('detailPhoto'), selected.properties.thumbnail, 600);
+
+  $('detailPhotoWrap').hidden = !selected.properties.thumbnail;
+
+  $('detailPhotoCredit').textContent = selected.properties.credit;
+
+  $('detailLink').hidden = !selected.properties.uri;
+
+  $('detailLink').href = selected.properties.uri || '#';
+
+  $('detailInscription').textContent =
+    getInscription(selected);
+
+  $('detailBadge').textContent = seen
+    ? (seen.verified ? '✓ Checked in' : '✓ Marked seen')
+    : 'Not seen yet';
+
+  $('detailBadge').className =
+    'badge' + (seen ? ' seen' : '');
+
+  $('detailDistance').textContent =
+    user ? formatDistance(distanceTo(selected)) : '';
+
+  $('detailStatusText').textContent = seen
+    ? (seen.verified
+        ? 'You verified your visit on '
+        : 'You manually marked this plaque as seen on ')
+        + new Date(seen.ts).toLocaleDateString('en-GB')
+    : 'You have not discovered this plaque yet.';
+
+  $('detailCheckin').textContent =
+    seen ? 'Checked in ✓' : 'Check in';
+
+  $('detailCheckin').disabled =
+    !!seen || !isWithinRadius();
+
+  $('detailManual').style.display =
+    seen ? 'none' : '';
+
+}
+
+
+// ======================================================
+// NEAREST PLAQUE
+// ======================================================
+
+function selectNearest(fromMap = false) {
+
+  if (!user) {
+
+    startLocating();
+
+    toast('Finding your location');
+
+    return;
+
+  }
+
+  let best = null;
+  let bestDistance = Infinity;
+
+  for (const f of features) {
+
+    if (isSeen(f)) continue;
+
+    const d = distanceTo(f);
+
+    if (d != null && d < bestDistance) {
+
+      bestDistance = d;
+      best = f;
+
+    }
+
+  }
+
+  if (!best) {
+
+    toast('You have discovered every plaque! 🏆');
+
+    return;
+
+  }
+
+  selected = best;
+
+  if (fromMap) {
+
+    if (mapReady) {
+
+      map.flyTo({
+
+        center: best.geometry.coordinates,
+
+        zoom: 17
+
+      });
+
+    }
+
+    renderMapPanel();
+
+  } else {
+
+    previousView = 'home';
+
+    showView('detail');
+
+  }
+
+}
+
+
+$('mapNearest').onclick = () => selectNearest(true);
+
+$('findNearest').onclick = () => {
+
+  if (!user) {
+
+    startLocating();
+
+    return;
+
+  }
+
+  selectNearest(false);
+
+};
+
+
+// ======================================================
+// GEOLOCATION
+// ======================================================
+
+function updateMapLocation() {
+
+  if (!mapReady || !user) return;
+
+  const mpp =
+    156543.03 *
+    Math.cos(user.lat * Math.PI/180) /
+    Math.pow(2, map.getZoom());
+
+  const radius = Math.min(
+    Math.max(user.acc, 5) / mpp,
+    120
+  );
+
+  map.getSource('me').setData({
+
+    type: 'FeatureCollection',
+
+    features: [{
+
+      type: 'Feature',
+
+      geometry: {
+
+        type: 'Point',
+
+        coordinates: [user.lng, user.lat]
+
+      },
+
+      properties: {
+
+        r: radius
+
+      }
+
+    }]
+
+  });
+
+}
+
+
+function startLocating() {
+
+  if (!navigator.geolocation) {
+
+    toast('Geolocation is not supported');
+
+    return;
+
+  }
+
+  if (watchId != null) {
+
+    if (user && mapReady) {
+
+      map.flyTo({
+
+        center: [user.lng, user.lat],
+
+        zoom: Math.max(map.getZoom(), 16)
+
+      });
+
+    }
+
+    return;
+
+  }
+
   let first = true;
-  watchId = navigator.geolocation.watchPosition(pos => {
-    user = {lng:pos.coords.longitude, lat:pos.coords.latitude, acc:pos.coords.accuracy};
-    const r = Math.max(user.acc,5);
-    const mpp = 156543.03*Math.cos(user.lat*Math.PI/180)/Math.pow(2,map.getZoom()); // approx metres/pixel
-    if(mapReady) map.getSource('me').setData({type:'FeatureCollection',features:[
-      {type:'Feature',geometry:{type:'Point',coordinates:[user.lng,user.lat]},properties:{r:Math.min(r/mpp,120)}}]});
-    if(first){ first=false; map.flyTo({center:[user.lng,user.lat],zoom:16}); }
-    renderSheet();
-  }, err => { watchId=null; toast(err.code===1?'Location permission denied':'Could not get your location'); },
-  {enableHighAccuracy:true, maximumAge:5000, timeout:20000});
+
+  watchId = navigator.geolocation.watchPosition(
+
+    position => {
+
+      user = {
+
+        lng: position.coords.longitude,
+
+        lat: position.coords.latitude,
+
+        acc: position.coords.accuracy
+
+      };
+
+      updateMapLocation();
+
+      renderHome();
+
+      renderMapPanel();
+
+      renderDetail();
+
+      if (first) {
+
+        first = false;
+
+        if (mapReady) {
+
+          map.flyTo({
+
+            center: [user.lng, user.lat],
+
+            zoom: 16
+
+          });
+
+        }
+
+        toast('Location found');
+
+      }
+
+    },
+
+    error => {
+
+      watchId = null;
+
+      const message = error.code === 1
+        ? 'Location permission denied'
+        : 'Could not get your location';
+
+      toast(message);
+
+    },
+
+    {
+
+      enableHighAccuracy: true,
+
+      maximumAge: 5000,
+
+      timeout: 20000
+
+    }
+
+  );
+
 }
-$('locate').onclick = startLocating;
 
-$('nearest').onclick = () => {
-  if(!user){ startLocating(); toast('Finding you first — tap again once located'); return; }
-  let best=null, bd=Infinity;
-  for(const f of features){
-    if(checkins[f.properties.id]) continue;
-    const d = haversine(user.lng,user.lat,f.geometry.coordinates[0],f.geometry.coordinates[1]);
-    if(d<bd){bd=d;best=f;}
-  }
-  if(!best){ toast('You have seen them all! 🏆'); return; }
-  map.flyTo({center:best.geometry.coordinates, zoom:17});
-  select(best.properties.id);
-};
 
-$('filter').onclick = () => {
-  const order=['all','unseen','seen'], labels={all:'All',unseen:'Unseen',seen:'Seen'};
-  filterMode = order[(order.indexOf(filterMode)+1)%3];
-  $('filter').textContent = labels[filterMode];
-  refreshSource();
-};
+$('homeLocate').onclick = startLocating;
+
+
+// ======================================================
+// START APPLICATION
+// ======================================================
 
 loadPlaques();
+
 </script>
+
 </body>
 </html>
