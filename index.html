@@ -5,9 +5,16 @@
 <title>GetPlaqued</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f5fa8">
+<meta name="description" content="A treasure hunt for London's blue plaques.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GetPlaqued">
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<script src="vendor/maplibre-gl.js"></script>
 
 <style>
 :root {
@@ -616,6 +623,40 @@ button:disabled {
 
 /* ---------- Toast ---------- */
 
+#updateBanner {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  max-width: 420px;
+  margin: 0 auto;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--blue-dark);
+  color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.35);
+  font-size: 14px;
+}
+
+#updateBanner span { flex: 1; }
+
+#updateBanner button {
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#updateNow { background: #fff; color: var(--blue-dark); }
+
+#updateLater { background: transparent; color: #fff; padding: 8px; }
+
 #toast {
   position: fixed;
   z-index: 100;
@@ -889,6 +930,12 @@ button:disabled {
 <div id="toast"></div>
 
 
+<div id="updateBanner" role="status" hidden>
+  <span>A new version is available.</span>
+  <button id="updateNow">Update</button>
+  <button id="updateLater" aria-label="Dismiss">✕</button>
+</div>
+
 <script>
 
 // ======================================================
@@ -974,7 +1021,34 @@ function applyColourFilter() {
 
 }
 
+// Ask the browser not to evict our data (check-ins, cached plaque data).
+// Chrome decides silently (installed/engaged apps usually get it);
+// Firefox may prompt; Safari honours it for home-screen installs.
+
+let persistRequested = false;
+
+async function requestPersistence() {
+
+  if (persistRequested || !navigator.storage || !navigator.storage.persist) return;
+
+  persistRequested = true;
+
+  try {
+
+    if (navigator.storage.persisted && await navigator.storage.persisted()) return;
+
+    const granted = await navigator.storage.persist();
+
+    console.log('Persistent storage', granted ? 'granted' : 'not granted');
+
+  } catch (e) {}
+
+}
+
+
 function saveCheckins() {
+
+  requestPersistence();
 
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify(checkins));
@@ -2415,6 +2489,75 @@ $('homeLocate').onclick = startLocating;
 // ======================================================
 
 loadPlaques();
+
+
+// ======================================================
+// SERVICE WORKER + UPDATE PROMPT
+// ======================================================
+
+if ('serviceWorker' in navigator) {
+
+  let waitingWorker = null;
+  let updateRequested = false;
+
+  const banner = $('updateBanner');
+
+  const offerUpdate = worker => {
+    waitingWorker = worker;
+    banner.hidden = false;
+  };
+
+  $('updateNow').onclick = () => {
+    updateRequested = true;
+    banner.hidden = true;
+    if (waitingWorker) waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+  };
+
+  $('updateLater').onclick = () => { banner.hidden = true; };
+
+  // Reload once the new worker takes over, but only if the user asked for it
+  // (the very first install also fires controllerchange; we ignore that).
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (updateRequested) location.reload();
+  });
+
+  window.addEventListener('load', async () => {
+
+    try {
+
+      const reg = await navigator.serviceWorker.register('sw.js');
+
+      // A worker may already be waiting from an earlier visit.
+      if (reg.waiting && navigator.serviceWorker.controller) offerUpdate(reg.waiting);
+
+      reg.addEventListener('updatefound', () => {
+
+        const incoming = reg.installing;
+
+        if (!incoming) return;
+
+        incoming.addEventListener('statechange', () => {
+          if (incoming.state === 'installed' && navigator.serviceWorker.controller) {
+            offerUpdate(incoming);
+          }
+        });
+
+      });
+
+      // Look for a new version whenever the app comes back to the foreground.
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) reg.update().catch(() => {});
+      });
+
+    } catch (e) {
+      console.warn('Service worker registration failed', e);
+    }
+
+    requestPersistence();
+
+  });
+
+}
 
 </script>
 
