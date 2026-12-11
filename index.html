@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Blue Plaque Hunt</title>
+<title>GetPlaqued</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f5fa8">
 
@@ -655,7 +655,11 @@ button:disabled {
 
   .stat-number { font-size: 38px; }
 
-  .home-actions { max-width: 500px; }
+  .home-actions {
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
 
   .map-header { padding: 12px 20px; }
 
@@ -698,7 +702,7 @@ button:disabled {
     <header class="topbar">
       <div class="topbar-inner">
         <div>
-          <div class="brand">Blue Plaque Hunt</div>
+          <div class="brand">GetPlaqued</div>
           <div class="subtitle">Discover London's history</div>
         </div>
         <button class="icon-button" id="homeLocate" aria-label="Locate me">📍</button>
@@ -803,7 +807,7 @@ button:disabled {
         <div class="plaque-head">
           <img id="mapThumb" class="thumb" alt="" hidden>
           <div class="plaque-head-text">
-            <div id="mapPlaqueTitle">Welcome to Blue Plaque Hunt</div>
+            <div id="mapPlaqueTitle">Welcome to GetPlaqued</div>
             <div class="muted" id="mapAddress"></div>
           </div>
         </div>
@@ -837,7 +841,7 @@ button:disabled {
       <button class="back-button" id="detailBack">←</button>
       <div>
         <div style="font-weight:750">Plaque details</div>
-        <div style="font-size:11px;opacity:.8">Blue Plaque Hunt</div>
+        <div style="font-size:11px;opacity:.8">GetPlaqued</div>
       </div>
     </header>
 
