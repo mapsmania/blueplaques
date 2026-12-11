@@ -209,6 +209,31 @@ button:disabled {
 
 .home-actions button { flex: 1; }
 
+.setting {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: #fff;
+  border-radius: 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.setting input { width: 20px; height: 20px; margin-top: 1px; flex: none; }
+
+.setting .muted { display: block; font-size: 12px; margin-top: 2px; }
+
+.credits {
+  margin: 28px 0 18px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.credits a { color: inherit; }
+
 .nearby-section {
   margin-top: 25px;
 }
@@ -660,6 +685,14 @@ button:disabled {
         <button class="secondary" id="findNearest">📍 Find me</button>
       </div>
 
+      <label class="setting" id="colourSetting">
+        <input type="checkbox" id="otherColours">
+        <span>
+          <strong>Include other plaque colours</strong>
+          <span class="muted" id="otherColoursHint"></span>
+        </span>
+      </label>
+
       <section class="nearby-section">
 
         <div class="section-heading">
@@ -676,6 +709,15 @@ button:disabled {
         </div>
 
       </section>
+
+      <footer class="credits">
+        Plaque data from
+        <a href="https://openplaques.org/posts/data" target="_blank" rel="noopener">Open Plaques</a>
+        and its contributors. Photos are credited to their authors on each plaque page.
+        Map © <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>,
+        © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a>,
+        data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.
+      </footer>
 
     </main>
 
@@ -801,6 +843,7 @@ const STYLE_URL =
   'https://tiles.openfreemap.org/styles/positron'; 
 
 const STORE_KEY = 'blueplaques.checkins.v1';
+const SETTINGS_KEY = 'blueplaques.settings.v1';
 
 const BASE_RADIUS_M = 50;
 const NEARBY_LIMIT = 5;
@@ -810,7 +853,9 @@ const NEARBY_LIMIT = 5;
 // APPLICATION STATE
 // ======================================================
 
-let features = [];
+let allFeatures = [];   // everything in the JSON
+let features = [];      // what the app currently uses (after colour filter)
+let showOtherColours = loadSetting();
 let checkins = loadCheckins();
 
 let selected = null;
@@ -840,6 +885,32 @@ function loadCheckins() {
   } catch(e) {
     return {};
   }
+
+}
+
+function loadSetting() {
+
+  try {
+    return JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}').showOtherColours === true;
+  } catch(e) {
+    return false;
+  }
+
+}
+
+function saveSetting() {
+
+  try {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify({ showOtherColours }));
+  } catch(e) {}
+
+}
+
+function applyColourFilter() {
+
+  features = showOtherColours
+    ? allFeatures.slice()
+    : allFeatures.filter(f => f.properties.colour === 'blue');
 
 }
 
@@ -947,6 +1018,24 @@ function getTitle(feature) {
 }
 
 
+// Address, plus the colour for plaques that aren't blue.
+
+function addressLine(p) {
+
+  const parts = [];
+
+  if (p.address) parts.push(p.address);
+
+  if (p.colour !== 'blue') {
+    const c = p.colour || 'unknown colour';
+    parts.push(c.charAt(0).toUpperCase() + c.slice(1) + ' plaque');
+  }
+
+  return parts.join(' · ');
+
+}
+
+
 function decodeEntities(text) {
 
   const t = document.createElement('textarea');
@@ -999,7 +1088,8 @@ function normalisePlaque(p) {
       address: p.address || '',
       thumbnail: p.thumbnail_url || photo.thumbnail_url || '',
       credit: decodeEntities(photo.attribution || ''),
-      uri: p.uri || ''
+      uri: p.uri || '',
+      colour: String(p.colour_name || '').trim().toLowerCase()
     }
 
   };
@@ -1108,42 +1198,44 @@ $('detailShowMap').onclick = () => {
 // ======================================================
 
 async function loadPlaques() {
+
   try {
-    console.log('Starting plaque data load:', PLAQUES_URL);
 
     const response = await fetch(PLAQUES_URL);
-    console.log('Fetch response:', response.status, response.ok);
 
-    if (!response.ok) throw new Error('HTTP ' + response.status);
+    if (!response.ok) {
+      throw new Error('HTTP ' + response.status);
+    }
 
     const json = await response.json();
 
-    console.log('JSON received:', json);
-    console.log('Is array:', Array.isArray(json));
+    const list = Array.isArray(json)
+      ? json
+      : (json.plaques || json.features || json.data || []);
 
-    let list = [];
-    if (Array.isArray(json)) list = json;
-    else if (json.id != null) list = [json];
-    else if (Array.isArray(json.plaques)) list = json.plaques;
-    else if (Array.isArray(json.features)) list = json.features;
-    else if (Array.isArray(json.data)) list = json.data;
+    allFeatures = list.map(normalisePlaque).filter(Boolean);
 
-    console.log('Records found:', list.length);
+    applyColourFilter();
 
-    features = list.map(normalisePlaque).filter(Boolean);
-
-    console.log('Valid plaque features:', features.length);
+    updateColourToggle();
 
     updateProgress();
     renderHome();
+
     if (mapReady) refreshMapSource();
 
   } catch(e) {
-    console.error('Plaque loading failed:', e);
+
+    $('nearbyList').innerHTML =
+      '<div class="empty-nearby">Could not load plaque data. Please check your internet connection.</div>';
+
     toast('Failed to load plaques');
+
   }
+
 }
-    
+
+
 // ======================================================
 // PROGRESS
 // ======================================================
@@ -1262,10 +1354,10 @@ function renderHome() {
 
     content.append(title);
 
-    if (f.properties.address) {
+    if (addressLine(f.properties)) {
       const address = document.createElement('div');
       address.className = 'plaque-item-address';
-      address.textContent = f.properties.address;
+      address.textContent = addressLine(f.properties);
       content.append(address);
     }
 
@@ -1434,7 +1526,9 @@ function initializeMap() {
           'case',
           ['get', 'seen'],
           '#e0a100',
-          '#1f5fa8'
+          ['get', 'blue'],
+          '#1f5fa8',
+          '#7a8594'
         ],
 
         'circle-stroke-color': '#fff',
@@ -1558,7 +1652,9 @@ function initializeMap() {
 
     map.addControl(
       new maplibregl.AttributionControl({
-        compact: true
+        compact: true,
+        customAttribution:
+          'Plaque data © <a href="https://openplaques.org/posts/data" target="_blank" rel="noopener">Open Plaques</a>'
       }),
       'bottom-left'
     );
@@ -1610,7 +1706,9 @@ function refreshMapSource() {
 
       id: f.properties.id,
 
-      seen: isSeen(f)
+      seen: isSeen(f),
+
+      blue: f.properties.colour === 'blue'
 
     }
 
@@ -1664,7 +1762,7 @@ function renderMapPanel() {
 
   $('mapPlaqueTitle').textContent = getTitle(selected);
 
-  $('mapAddress').textContent = selected.properties.address;
+  $('mapAddress').textContent = addressLine(selected.properties);
 
   $('mapThumb').alt = getTitle(selected);
 
@@ -1836,7 +1934,7 @@ function renderDetail() {
 
   $('detailTitle').textContent = getTitle(selected);
 
-  $('detailAddress').textContent = selected.properties.address;
+  $('detailAddress').textContent = addressLine(selected.properties);
 
   $('detailPhoto').alt = getTitle(selected);
 
@@ -1885,6 +1983,38 @@ function renderDetail() {
 // ======================================================
 // NEAREST PLAQUE
 // ======================================================
+
+function updateColourToggle() {
+
+  const others = allFeatures.length -
+    allFeatures.filter(f => f.properties.colour === 'blue').length;
+
+  $('otherColours').checked = showOtherColours;
+
+  $('otherColoursHint').textContent = others
+    ? `${others.toLocaleString()} plaques in other colours (green, red and so on). They show in grey on the map.`
+    : 'No other colours in the data.';
+
+}
+
+$('otherColours').onchange = e => {
+
+  showOtherColours = e.target.checked;
+
+  saveSetting();
+
+  applyColourFilter();
+
+  if (selected && !features.includes(selected)) selected = null;
+
+  renderHome();
+
+  refreshMapSource();
+
+  if (currentView === 'map') renderMapPanel();
+
+};
+
 
 function selectNearest(fromMap = false) {
 
