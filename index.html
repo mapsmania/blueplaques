@@ -13,8 +13,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="GetPlaqued">
 
-<link rel="stylesheet" href="./maplibre-gl.css">
-<script src="./maplibre-gl.js"></script>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<script src="vendor/maplibre-gl.js"></script>
 
 <style>
 :root {
@@ -972,6 +972,7 @@ let homeMode = 'nearby';   // 'nearby' | 'found'
 
 let map = null;
 let mapReady = false;
+let focusPending = false;   // set when the map should zoom to the selected plaque
 let mapInitialized = false;
 
 let watchId = null;
@@ -1281,6 +1282,7 @@ function showView(view) {
 
     setTimeout(() => {
       if (map) map.resize();
+      if (focusPending) focusSelected();
     }, 100);
 
     if (selected) renderMapPanel();
@@ -1323,6 +1325,7 @@ $('mapDetail').onclick = () => {
 };
 
 $('detailShowMap').onclick = () => {
+  focusPending = true;
   showView('map');
 };
 
@@ -1888,6 +1891,10 @@ function initializeMap() {
 
     updateMapLocation();
 
+    // Coming from "Show on map": zoom to the plaque.
+
+    if (focusPending) focusSelected();
+
     // Select nearest unseen plaque if location is available.
 
     if (!selected && user) {
@@ -1945,6 +1952,27 @@ function refreshMapSource() {
   });
 
   updateProgress();
+
+}
+
+
+// Pan and zoom the map to the selected plaque.
+// If the map isn't ready yet, focusPending stays set and the map's
+// load handler calls this again.
+
+function focusSelected() {
+
+  if (!selected || !map || !mapReady) return;
+
+  focusPending = false;
+
+  map.resize();
+
+  map.flyTo({
+    center: selected.geometry.coordinates,
+    zoom: Math.max(map.getZoom(), 17),
+    duration: 900
+  });
 
 }
 
