@@ -9,7 +9,7 @@
  *   Offline map tiles are a separate step (PMTiles).
  */
 
-const VERSION = 'v3';
+const VERSION = 'v4';
 const SHELL_CACHE = 'getplaqued-shell-' + VERSION;
 const DATA_CACHE = 'getplaqued-data';
 const IMAGE_CACHE = 'getplaqued-images';
