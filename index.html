@@ -286,6 +286,14 @@ button:disabled {
 
 .setting .muted { display: block; font-size: 12px; margin-top: 2px; }
 
+.offline-status {
+  margin-top: 24px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.offline-status.ok { color: #2e7d32; font-weight: 600; }
+
 .credits {
   margin: 28px 0 18px;
   font-size: 11px;
@@ -809,6 +817,8 @@ button:disabled {
         </div>
 
       </section>
+
+      <div class="offline-status" id="offlineStatus"></div>
 
       <footer class="credits">
         Plaque data from
@@ -1334,6 +1344,79 @@ $('detailShowMap').onclick = () => {
 // LOAD PLAQUE DATA
 // ======================================================
 
+// ======================================================
+// OFFLINE DATA
+// ======================================================
+
+// Must match DATA_CACHE in sw.js.
+const DATA_CACHE_NAME = 'getplaqued-data';
+
+// The service worker precaches the plaque data when it installs, but that
+// can fail (flaky connection, first visit before the worker took control).
+// This makes sure a copy is in the cache and reports the result.
+
+async function ensureDataCached() {
+
+  if (!('caches' in window)) return false;
+
+  try {
+
+    const cache = await caches.open(DATA_CACHE_NAME);
+
+    if (await cache.match(PLAQUES_URL)) return true;
+
+    if (!navigator.onLine) return false;
+
+    await cache.add(new Request(PLAQUES_URL));
+
+    return true;
+
+  } catch(e) {
+    return false;
+  }
+
+}
+
+
+async function refreshOfflineStatus() {
+
+  const el = $('offlineStatus');
+
+  if (!el || !allFeatures.length) return;
+
+  const ok = await ensureDataCached();
+
+  el.className = 'offline-status' + (ok ? ' ok' : '');
+
+  if (ok) {
+    el.textContent =
+      '✓ ' + allFeatures.length.toLocaleString() +
+      ' plaques saved for offline use' +
+      (navigator.onLine ? '' : " · you're offline");
+  } else {
+    el.textContent = navigator.onLine
+      ? 'Saving plaque data for offline use…'
+      : 'Plaque data is not saved for offline use yet.';
+  }
+
+}
+
+window.addEventListener('online', refreshOfflineStatus);
+window.addEventListener('offline', refreshOfflineStatus);
+
+
+// Fetching a photo through the service worker caches it, so discovered
+// plaques keep their photos offline.
+
+function preloadPhoto(feature) {
+
+  if (feature && feature.properties.thumbnail) {
+    new Image().src = feature.properties.thumbnail;
+  }
+
+}
+
+
 async function loadPlaques() {
 
   try {
@@ -1360,6 +1443,8 @@ async function loadPlaques() {
     renderHome();
 
     if (mapReady) refreshMapSource();
+
+    refreshOfflineStatus();
 
   } catch(e) {
 
@@ -2123,6 +2208,8 @@ function doCheckin(verified) {
   };
 
   saveCheckins();
+
+  preloadPhoto(selected);
 
   updateProgress();
 
