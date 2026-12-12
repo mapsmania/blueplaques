@@ -539,6 +539,10 @@ button:disabled {
   background: #e6eef8;
 }
 
+img.failed {
+  background: #e6eef8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e0a100' d='M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z'/%3E%3C/svg%3E") center / 40% no-repeat;
+}
+
 .plaque-thumb { width: 52px; height: 52px; min-width: 52px; }
 
 .plaque-item-address {
@@ -1244,17 +1248,52 @@ function normalisePlaque(p) {
 
 // Show or hide an <img>; optionally request a larger Wikimedia width.
 
+// Photos that failed to load this session (e.g. offline). We remember
+// them so re-renders don't request them again and flicker.
+
+const failedPhotos = new Set();
+
+// Show or hide an <img>; optionally request a larger Wikimedia width.
+// Safe to call repeatedly: an unchanged photo is left alone, and a failed
+// one keeps its space (as a placeholder) so the layout never jumps.
+
 function setPhoto(img, url, width) {
 
-  if (!url) {
+  const src = url
+    ? (width ? url.replace(/width=\d+/, 'width=' + width) : url)
+    : '';
+
+  if (!src) {
     img.hidden = true;
     img.removeAttribute('src');
+    delete img.dataset.url;
+    img.classList.remove('failed');
     return;
   }
 
   img.hidden = false;
-  img.onerror = () => { img.hidden = true; };
-  img.src = width ? url.replace(/width=\d+/, 'width=' + width) : url;
+
+  if (img.dataset.url === src) return;
+
+  img.dataset.url = src;
+
+  if (failedPhotos.has(src)) {
+    img.classList.add('failed');
+    img.removeAttribute('src');
+    return;
+  }
+
+  img.classList.remove('failed');
+
+  img.onerror = () => {
+    failedPhotos.add(src);
+    img.classList.add('failed');
+    img.removeAttribute('src');
+    const wrap = img.closest('figure');
+    if (wrap) wrap.hidden = true;
+  };
+
+  img.src = src;
 
 }
 
@@ -1401,7 +1440,13 @@ async function refreshOfflineStatus() {
 
 }
 
-window.addEventListener('online', refreshOfflineStatus);
+window.addEventListener('online', () => {
+  failedPhotos.clear();
+  document.querySelectorAll('img[data-url]').forEach(i => delete i.dataset.url);
+  renderHome();
+  if (selected) { renderMapPanel(); if (currentView === 'detail') renderDetail(); }
+  refreshOfflineStatus();
+});
 window.addEventListener('offline', refreshOfflineStatus);
 
 
@@ -1528,13 +1573,16 @@ function renderFound() {
 
     let photo;
 
-    if (f.properties.thumbnail) {
+    if (f.properties.thumbnail && !failedPhotos.has(f.properties.thumbnail)) {
       photo = document.createElement('img');
       photo.className = 'found-photo';
       photo.loading = 'lazy';
       photo.alt = '';
       photo.src = f.properties.thumbnail;
-      photo.onerror = () => photo.replaceWith(makeFallback());
+      photo.onerror = () => {
+        failedPhotos.add(f.properties.thumbnail);
+        photo.replaceWith(makeFallback());
+      };
     } else {
       photo = makeFallback();
     }
@@ -1640,13 +1688,16 @@ function renderHome() {
 
     let symbol;
 
-    if (f.properties.thumbnail) {
+    if (f.properties.thumbnail && !failedPhotos.has(f.properties.thumbnail)) {
       symbol = document.createElement('img');
       symbol.className = 'plaque-thumb';
       symbol.loading = 'lazy';
       symbol.alt = '';
       symbol.src = f.properties.thumbnail;
-      symbol.onerror = () => symbol.replaceWith(makeSymbol());
+      symbol.onerror = () => {
+        failedPhotos.add(f.properties.thumbnail);
+        symbol.replaceWith(makeSymbol());
+      };
     } else {
       symbol = makeSymbol();
     }
@@ -2277,7 +2328,9 @@ function renderDetail() {
 
   setPhoto($('detailPhoto'), selected.properties.thumbnail, 600);
 
-  $('detailPhotoWrap').hidden = !selected.properties.thumbnail;
+  $('detailPhotoWrap').hidden =
+    !selected.properties.thumbnail ||
+    $('detailPhoto').classList.contains('failed');
 
   $('detailPhotoCredit').textContent = selected.properties.credit;
 
