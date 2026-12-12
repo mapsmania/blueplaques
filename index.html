@@ -515,6 +515,208 @@ button:disabled {
   font-size: 9px !important;
 }
 
+/* ---------- Walks ---------- */
+
+.map-workspace { position: relative; }
+
+.walk-fab {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 5;
+  background: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.3);
+  cursor: pointer;
+}
+
+.walk-pin {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #e8590c;
+  color: #fff;
+  font: 700 13px/22px system-ui, sans-serif;
+  text-align: center;
+  box-shadow: 0 1px 5px rgba(0,0,0,.45);
+  cursor: pointer;
+}
+
+.walk-pin.start { background: var(--green); cursor: default; }
+
+.walk-pin.done { background: var(--gold); }
+
+.walk-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  background: #fff1e6;
+  border-radius: 10px;
+}
+
+.walk-bar button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.walk-bar-main {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: #7a3300;
+}
+
+.walk-bar-main span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.walk-bar-menu {
+  background: #e8590c;
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.walk-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background: rgba(0,0,0,.4);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.walk-sheet[hidden] { display: none; }
+
+.walk-card {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 18px 18px 0 0;
+  padding: 20px 18px calc(env(safe-area-inset-bottom, 0px) + 18px);
+}
+
+@media (min-width: 760px) {
+  .walk-sheet { align-items: center; }
+  .walk-card { border-radius: 18px; }
+}
+
+.walk-card h2 { margin: 0 30px 4px 0; font-size: 20px; }
+
+.walk-close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: none;
+  border: 0;
+  font-size: 20px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.walk-label {
+  margin: 16px 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.chip {
+  flex: 1;
+  min-width: 70px;
+  padding: 9px 8px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.chip small { display: block; font-weight: 500; font-size: 11px; color: var(--muted); }
+
+.chip.active { border-color: var(--blue); background: #eaf2fb; }
+
+.chip:disabled { opacity: .45; cursor: not-allowed; }
+
+.walk-msg {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: #fdecea;
+  color: #8a1c10;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.walk-go { width: 100%; margin-top: 16px; }
+
+.walk-summary { font-size: 17px; font-weight: 700; margin: 8px 0 10px; }
+
+.walk-progress {
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.walk-progress div { height: 100%; width: 0; background: var(--gold); transition: width .3s; }
+
+.walk-stops { list-style: none; margin: 14px 0; padding: 0; }
+
+.walk-stops li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.walk-stops .n {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #e8590c;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+}
+
+.walk-stops li.done .n { background: var(--gold); }
+
+.walk-stops li.done { color: var(--muted); }
+
+.walk-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.walk-actions button { flex: 1; min-width: 110px; }
+
 /* ---------- Photos ---------- */
 
 [hidden] { display: none !important; }
@@ -850,9 +1052,18 @@ img.failed {
 
     <div class="map-workspace">
 
+      <button class="walk-fab" id="walkFab">🚶 Walk</button>
+
       <div id="map"></div>
 
       <div class="map-panel">
+
+        <div class="walk-bar" id="walkBar" hidden>
+          <button class="walk-bar-main" id="walkBarMain">
+            <span id="walkBarText"></span>
+          </button>
+          <button class="walk-bar-menu" id="walkBarMenu" aria-label="Walk details">Walk</button>
+        </div>
 
         <div class="map-panel-top">
           <span class="badge" id="mapBadge">Select a plaque</span>
@@ -943,6 +1154,56 @@ img.failed {
 
 <div id="toast"></div>
 
+
+<div id="walkSheet" class="walk-sheet" hidden>
+  <div class="walk-card" role="dialog" aria-label="Walk">
+    <button class="walk-close" id="walkClose" aria-label="Close">✕</button>
+
+    <div id="walkCreate">
+      <h2>Create a walk</h2>
+      <p class="muted">A route past plaques you haven't found yet.</p>
+
+      <div class="walk-label">Length</div>
+      <div class="chips" id="walkLength">
+        <button class="chip" data-km="1">1 km<small>~15 min</small></button>
+        <button class="chip" data-km="2">2 km<small>~30 min</small></button>
+        <button class="chip" data-km="3">3 km<small>~40 min</small></button>
+        <button class="chip" data-km="5">5 km<small>~65 min</small></button>
+      </div>
+
+      <div class="walk-label">Route</div>
+      <div class="chips" id="walkLoop">
+        <button class="chip" data-loop="1">Loop<small>back to start</small></button>
+        <button class="chip" data-loop="0">One way<small>end elsewhere</small></button>
+      </div>
+
+      <div class="walk-label">Start from</div>
+      <div class="chips" id="walkStart">
+        <button class="chip" data-start="me">My location</button>
+        <button class="chip" data-start="centre">Map centre</button>
+      </div>
+
+      <div class="walk-msg" id="walkMsg" hidden></div>
+
+      <button class="primary walk-go" id="walkGo">Create walk</button>
+    </div>
+
+    <div id="walkCurrent" hidden>
+      <h2>Your walk</h2>
+      <div class="walk-summary" id="walkSummary"></div>
+      <div class="walk-progress"><div id="walkProgressFill"></div></div>
+      <div class="muted" id="walkProgressText"></div>
+      <div class="muted" id="walkModeNote"></div>
+      <ol class="walk-stops" id="walkStops"></ol>
+      <div class="walk-actions">
+        <button class="secondary" id="walkShuffle">Shuffle</button>
+        <button class="secondary" id="walkUpgrade" hidden>Use street route</button>
+        <button class="secondary" id="walkNew">New walk</button>
+        <button class="secondary" id="walkClear">Clear walk</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div id="updateBanner" role="status" hidden>
   <span>A new version is available.</span>
@@ -2021,7 +2282,11 @@ function initializeMap() {
     );
 
 
+    addWalkLayers();
+
     mapReady = true;
+
+    renderWalk(false);
 
     refreshMapSource();
 
@@ -2261,6 +2526,8 @@ function doCheckin(verified) {
   saveCheckins();
 
   preloadPhoto(selected);
+
+  updateWalkUI();
 
   updateProgress();
 
@@ -2600,6 +2867,8 @@ function startLocating() {
 
       renderDetail();
 
+      updateWalkUI();
+
       if (first) {
 
         first = false;
@@ -2657,6 +2926,794 @@ $('homeLocate').onclick = startLocating;
 // ======================================================
 
 loadPlaques();
+
+
+// ======================================================
+// WALKS
+// ======================================================
+//
+// "Create walk" picks unseen plaques near a start point, orders them into
+// a loop or one-way route, and (when online) asks a walking router for the
+// street geometry. The finished walk is saved to localStorage, so the line
+// and stops still show offline, even with no map tiles.
+
+const WALK_KEY = 'blueplaques.walk.v1';
+
+// Public OSRM foot server: fine for prototyping, not guaranteed.
+// Swap for your own proxy (OpenRouteService / GraphHopper) for real use.
+const ROUTER_URL = 'https://routing.openstreetmap.de/routed-foot/route/v1/foot';
+
+const WALK_DETOUR = 1.3;     // straight line -> street distance estimate
+const WALK_SPEED = 1.25;     // metres per second (4.5 km/h)
+
+let walk = loadWalk();
+let walkMarkers = [];
+let walkParams = { km: 2, loop: true, start: 'me' };
+let walkPane = 'create';
+let walkBusy = false;
+let walkCompleteShown = false;
+
+
+function loadWalk() {
+
+  try {
+    const w = JSON.parse(localStorage.getItem(WALK_KEY));
+    return w && Array.isArray(w.stops) && Array.isArray(w.line) ? w : null;
+  } catch(e) {
+    return null;
+  }
+
+}
+
+function saveWalk() {
+
+  try {
+    if (walk) localStorage.setItem(WALK_KEY, JSON.stringify(walk));
+    else localStorage.removeItem(WALK_KEY);
+  } catch(e) {
+    toast('Could not save walk');
+  }
+
+}
+
+
+// ---------- geometry helpers ----------
+
+function dist(a, b) {
+  return haversine(a.lng, a.lat, b.lng, b.lat);
+}
+
+function bearingDeg(a, b) {
+
+  const rad = Math.PI / 180;
+  const y = Math.sin((b.lng - a.lng) * rad) * Math.cos(b.lat * rad);
+  const x = Math.cos(a.lat * rad) * Math.sin(b.lat * rad) -
+            Math.sin(a.lat * rad) * Math.cos(b.lat * rad) * Math.cos((b.lng - a.lng) * rad);
+
+  return (Math.atan2(y, x) / rad + 360) % 360;
+
+}
+
+function compass(deg) {
+  return ['N','NE','E','SE','S','SW','W','NW'][Math.round(deg / 45) % 8];
+}
+
+function walkMinutes(metres) {
+  return Math.max(1, Math.round(metres / WALK_SPEED / 60));
+}
+
+function fmtKm(m) {
+  return m < 1000 ? Math.round(m) + ' m' : (m / 1000).toFixed(1) + ' km';
+}
+
+
+// ---------- choosing stops (all local, works offline) ----------
+
+function twoOpt(points, loop) {
+
+  const seq = loop ? points.concat([points[0]]) : points.slice();
+
+  let improved = true;
+  let guard = 0;
+
+  while (improved && guard++ < 40) {
+
+    improved = false;
+
+    for (let i = 1; i < seq.length - 1; i++) {
+
+      for (let j = i + 1; j < seq.length; j++) {
+
+        const last = j === seq.length - 1;
+
+        if (loop && last) continue;
+
+        const before = dist(seq[i-1], seq[i]) + (last ? 0 : dist(seq[j], seq[j+1]));
+        const after  = dist(seq[i-1], seq[j]) + (last ? 0 : dist(seq[i], seq[j+1]));
+
+        if (after < before - 1) {
+
+          const reversed = seq.slice(i, j + 1).reverse();
+          seq.splice(i, j - i + 1, ...reversed);
+          improved = true;
+
+        }
+
+      }
+
+    }
+
+  }
+
+  return loop ? seq.slice(0, -1) : seq;
+
+}
+
+function planStops(start, targetM, loop) {
+
+  const maxRadius = loop ? targetM / (2 * WALK_DETOUR) : targetM / WALK_DETOUR;
+
+  const cands = features
+    .filter(f => !isSeen(f))
+    .map(f => ({
+      f,
+      lng: f.geometry.coordinates[0],
+      lat: f.geometry.coordinates[1]
+    }))
+    .map(c => ({ ...c, d: dist(start, c) }))
+    .filter(c => c.d <= maxRadius)
+    .sort((a, b) => a.d - b.d)
+    .slice(0, 300);
+
+  if (!cands.length) return null;
+
+  const budget = targetM * 1.05 / WALK_DETOUR;
+
+  let best = null;
+
+  for (let run = 0; run < 40; run++) {
+
+    const jitter = run > 0;
+
+    const pool = cands.filter(() => !jitter || Math.random() > 0.2);
+
+    const chosen = [];
+    let path = [start];
+    let raw = 0;
+
+    for (;;) {
+
+      const last = path[path.length - 1];
+
+      const options = pool
+        .filter(c => !chosen.includes(c))
+        .map(c => ({ c, d: dist(last, c) }))
+        .sort((a, b) => a.d - b.d);
+
+      const fits = o => raw + o.d + (loop ? dist(o.c, start) : 0) <= budget;
+
+      let pick = null;
+
+      const top = options.slice(0, jitter ? 4 : 1).filter(fits);
+
+      if (top.length) pick = top[Math.floor(Math.random() * top.length)];
+      else pick = options.find(fits) || null;
+
+      if (!pick) break;
+
+      chosen.push(pick.c);
+      raw += pick.d;
+      path.push(pick.c);
+
+    }
+
+    if (!chosen.length) continue;
+
+    const ordered = twoOpt([start, ...chosen], loop);
+
+    let len = 0;
+    for (let i = 1; i < ordered.length; i++) len += dist(ordered[i-1], ordered[i]);
+    if (loop) len += dist(ordered[ordered.length - 1], start);
+    len *= WALK_DETOUR;
+
+    const score = ordered.length - 1 - 8 * Math.abs(1 - len / targetM);
+
+    if (!best || score > best.score) best = { score, stops: ordered.slice(1) };
+
+  }
+
+  return best ? best.stops : null;
+
+}
+
+
+// ---------- routing (online only) ----------
+
+function waypoints(start, stops, loop) {
+  const pts = [start, ...stops];
+  if (loop) pts.push(start);
+  return pts;
+}
+
+async function fetchStreetRoute(points) {
+
+  const coords = points
+    .map(p => p.lng.toFixed(6) + ',' + p.lat.toFixed(6))
+    .join(';');
+
+  const url = ROUTER_URL + '/' + coords +
+    '?overview=full&geometries=geojson&steps=false';
+
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 12000);
+
+  try {
+
+    const res = await fetch(url, { signal: ctl.signal });
+
+    if (!res.ok) throw new Error('Router HTTP ' + res.status);
+
+    const json = await res.json();
+
+    if (json.code !== 'Ok' || !json.routes || !json.routes.length) {
+      throw new Error('No route');
+    }
+
+    const r = json.routes[0];
+
+    return {
+      line: r.geometry.coordinates,
+      distance: r.distance,
+      legs: (r.legs || []).map(l => l.distance)
+    };
+
+  } finally {
+    clearTimeout(timer);
+  }
+
+}
+
+function compactLine(coords) {
+
+  const out = [];
+
+  coords.forEach(c => {
+    const p = [Math.round(c[0] * 1e5) / 1e5, Math.round(c[1] * 1e5) / 1e5];
+    const prev = out[out.length - 1];
+    if (!prev || prev[0] !== p[0] || prev[1] !== p[1]) out.push(p);
+  });
+
+  return out;
+
+}
+
+function straightRoute(start, stops, loop) {
+
+  const pts = waypoints(start, stops, loop);
+
+  let len = 0;
+  for (let i = 1; i < pts.length; i++) len += dist(pts[i-1], pts[i]);
+
+  return {
+    line: pts.map(p => [p.lng, p.lat]),
+    distance: len * WALK_DETOUR
+  };
+
+}
+
+
+// ---------- creating a walk ----------
+
+function getStartPoint() {
+
+  if (walkParams.start === 'me' && user) {
+    return { lng: user.lng, lat: user.lat };
+  }
+
+  const c = map.getCenter();
+
+  return { lng: c.lng, lat: c.lat };
+
+}
+
+async function buildWalk(start, params) {
+
+  const targetM = params.km * 1000;
+
+  let stops = planStops(start, targetM, params.loop);
+
+  if (!stops) {
+    throw new Error(
+      'No unseen plaques within walking range of the start. Try a longer walk or move the map.'
+    );
+  }
+
+  let route = null;
+  let note = '';
+
+  if (navigator.onLine) {
+
+    for (let attempt = 0; attempt < 4; attempt++) {
+
+      try {
+        route = await fetchStreetRoute(waypoints(start, stops, params.loop));
+      } catch(e) {
+        route = null;
+        note = "Couldn't reach the routing service, so this uses straight lines.";
+        break;
+      }
+
+      if (route.distance <= targetM * 1.15 || stops.length <= 1) break;
+
+      // Too long: drop the stop that adds the biggest detour, then re-route.
+
+      const pts = waypoints(start, stops, params.loop);
+
+      let worst = -1;
+      let worstGain = -Infinity;
+
+      stops.forEach((s, i) => {
+
+        const into = route.legs[i] || 0;
+        const out = route.legs[i + 1] || 0;
+        const replace = out ? dist(pts[i], pts[i + 2]) * WALK_DETOUR : 0;
+        const gain = into + out - replace;
+
+        if (gain > worstGain) { worstGain = gain; worst = i; }
+
+      });
+
+      stops = stops.filter((s, i) => i !== worst);
+
+    }
+
+  } else {
+    note = "You're offline, so this uses straight lines. Open it online to upgrade it.";
+  }
+
+  const mode = route ? 'street' : 'approx';
+
+  if (!route) route = straightRoute(start, stops, params.loop);
+
+  return {
+    walk: {
+      v: 1,
+      created: Date.now(),
+      params: { km: params.km, loop: params.loop },
+      start: { lng: start.lng, lat: start.lat },
+      stops: stops.map(s => ({
+        id: s.f.properties.id,
+        lng: s.lng,
+        lat: s.lat,
+        name: getTitle(s.f)
+      })),
+      line: compactLine(route.line),
+      mode,
+      distance: Math.round(route.distance)
+    },
+    note
+  };
+
+}
+
+async function createWalk(startOverride) {
+
+  const start = startOverride || getStartPoint();
+
+  const result = await buildWalk(start, walkParams);
+
+  walk = result.walk;
+  walkCompleteShown = false;
+
+  saveWalk();
+
+  renderWalk(true);
+  updateWalkUI();
+
+  return result.note;
+
+}
+
+async function upgradeWalk() {
+
+  if (!walk || walkBusy) return;
+
+  walkBusy = true;
+  renderWalkSheet();
+
+  try {
+
+    const start = walk.start;
+    const stops = walk.stops;
+    const route = await fetchStreetRoute(waypoints(start, stops, walk.params.loop));
+
+    walk.line = compactLine(route.line);
+    walk.distance = Math.round(route.distance);
+    walk.mode = 'street';
+
+    saveWalk();
+    renderWalk(false);
+    toast('Street route added');
+
+  } catch(e) {
+    toast("Couldn't reach the routing service");
+  }
+
+  walkBusy = false;
+  updateWalkUI();
+
+}
+
+
+// ---------- drawing on the map ----------
+
+function addWalkLayers() {
+
+  map.addSource('walk', {
+    type: 'geojson',
+    data: { type: 'FeatureCollection', features: [] }
+  });
+
+  const before = 'clusters';
+
+  map.addLayer({
+    id: 'walk-casing',
+    type: 'line',
+    source: 'walk',
+    layout: { 'line-cap': 'round', 'line-join': 'round' },
+    paint: { 'line-color': '#ffffff', 'line-width': 8, 'line-opacity': 0.9 }
+  }, before);
+
+  map.addLayer({
+    id: 'walk-line',
+    type: 'line',
+    source: 'walk',
+    filter: ['==', ['get', 'mode'], 'street'],
+    layout: { 'line-cap': 'round', 'line-join': 'round' },
+    paint: { 'line-color': '#e8590c', 'line-width': 4.5 }
+  }, before);
+
+  map.addLayer({
+    id: 'walk-line-approx',
+    type: 'line',
+    source: 'walk',
+    filter: ['==', ['get', 'mode'], 'approx'],
+    layout: { 'line-join': 'round' },
+    paint: { 'line-color': '#e8590c', 'line-width': 3.5, 'line-dasharray': [2, 1.5] }
+  }, before);
+
+}
+
+function renderWalk(fit) {
+
+  if (!mapReady) return;
+
+  walkMarkers.forEach(m => m.remove());
+  walkMarkers = [];
+
+  const src = map.getSource('walk');
+
+  if (!walk) {
+    src.setData({ type: 'FeatureCollection', features: [] });
+    return;
+  }
+
+  src.setData({
+    type: 'FeatureCollection',
+    features: [{
+      type: 'Feature',
+      properties: { mode: walk.mode },
+      geometry: { type: 'LineString', coordinates: walk.line }
+    }]
+  });
+
+  const startEl = document.createElement('div');
+  startEl.className = 'walk-pin start';
+  startEl.textContent = 'S';
+  startEl.title = 'Start';
+
+  walkMarkers.push(
+    new maplibregl.Marker({ element: startEl })
+      .setLngLat([walk.start.lng, walk.start.lat])
+      .addTo(map)
+  );
+
+  walk.stops.forEach((s, i) => {
+
+    const el = document.createElement('button');
+    el.className = 'walk-pin';
+    el.dataset.id = s.id;
+    el.textContent = i + 1;
+    el.title = s.name;
+
+    el.onclick = e => {
+      e.stopPropagation();
+      selectPlaque(s.id);
+    };
+
+    walkMarkers.push(
+      new maplibregl.Marker({ element: el })
+        .setLngLat([s.lng, s.lat])
+        .addTo(map)
+    );
+
+  });
+
+  if (fit) {
+
+    const b = new maplibregl.LngLatBounds();
+    walk.line.forEach(c => b.extend(c));
+    walk.stops.forEach(s => b.extend([s.lng, s.lat]));
+
+    map.resize();
+
+    map.fitBounds(b, {
+      padding: { top: 70, bottom: 50, left: 50, right: 50 },
+      maxZoom: 17,
+      duration: 800
+    });
+
+  }
+
+  updateWalkUI();
+
+}
+
+
+// ---------- progress + guidance ----------
+
+function walkProgress() {
+
+  if (!walk) return null;
+
+  const done = walk.stops.filter(s => checkins[s.id]).length;
+
+  const remaining = walk.stops.filter(s => !checkins[s.id]);
+
+  let next = null;
+
+  if (remaining.length) {
+    next = remaining[0];
+    if (user) {
+      next = remaining.reduce((a, b) => dist(user, a) <= dist(user, b) ? a : b);
+    }
+  }
+
+  return { done, total: walk.stops.length, next };
+
+}
+
+function updateWalkUI() {
+
+  const bar = $('walkBar');
+
+  if (!bar) return;
+
+  document.querySelectorAll('.walk-pin[data-id]').forEach(el => {
+    el.classList.toggle('done', !!checkins[el.dataset.id]);
+  });
+
+  const prog = walkProgress();
+
+  if (!prog) {
+    bar.hidden = true;
+  } else {
+
+    bar.hidden = false;
+
+    if (!prog.next) {
+
+      $('walkBarText').textContent = '🎉 Walk complete — ' + prog.total + ' plaques found!';
+
+      if (!walkCompleteShown) {
+        walkCompleteShown = true;
+        if (prog.total) toast('🎉 Walk complete!');
+      }
+
+    } else {
+
+      let text = prog.done + '/' + prog.total + ' · Next: ' + prog.next.name;
+
+      if (user) {
+        const d = dist(user, prog.next);
+        text += ' · ' + fmtKm(d) + ' ' + compass(bearingDeg(user, prog.next));
+      }
+
+      $('walkBarText').textContent = text;
+
+    }
+
+  }
+
+  if (!$('walkSheet').hidden) renderWalkSheet();
+
+}
+
+
+// ---------- the sheet ----------
+
+function renderWalkSheet() {
+
+  const hasWalk = !!walk;
+
+  const showCurrent = hasWalk && walkPane === 'current';
+
+  $('walkCreate').hidden = showCurrent;
+  $('walkCurrent').hidden = !showCurrent;
+
+  // chips
+  document.querySelectorAll('#walkLength .chip').forEach(c =>
+    c.classList.toggle('active', Number(c.dataset.km) === walkParams.km));
+
+  document.querySelectorAll('#walkLoop .chip').forEach(c =>
+    c.classList.toggle('active', (c.dataset.loop === '1') === walkParams.loop));
+
+  const meChip = document.querySelector('#walkStart .chip[data-start="me"]');
+
+  meChip.disabled = !user;
+
+  if (!user && walkParams.start === 'me') walkParams.start = 'centre';
+
+  document.querySelectorAll('#walkStart .chip').forEach(c =>
+    c.classList.toggle('active', c.dataset.start === walkParams.start));
+
+  $('walkGo').disabled = walkBusy;
+  $('walkGo').textContent = walkBusy ? 'Planning…' : 'Create walk';
+
+  if (!showCurrent) return;
+
+  const prog = walkProgress();
+
+  $('walkSummary').textContent =
+    '≈' + fmtKm(walk.distance) + ' · about ' + walkMinutes(walk.distance) +
+    ' min · ' + walk.stops.length + ' plaques';
+
+  $('walkProgressText').textContent = prog.done + ' of ' + prog.total + ' found';
+
+  $('walkProgressFill').style.width =
+    (prog.total ? prog.done / prog.total * 100 : 0) + '%';
+
+  $('walkModeNote').textContent = walk.mode === 'street'
+    ? 'Follows streets (planned online).'
+    : 'Approximate route: straight lines between stops.';
+
+  $('walkUpgrade').hidden = !(walk.mode === 'approx' && navigator.onLine);
+  $('walkUpgrade').disabled = walkBusy;
+  $('walkShuffle').disabled = walkBusy;
+
+  const list = $('walkStops');
+  list.innerHTML = '';
+
+  walk.stops.forEach((s, i) => {
+
+    const li = document.createElement('li');
+
+    if (checkins[s.id]) li.className = 'done';
+
+    const n = document.createElement('span');
+    n.className = 'n';
+    n.textContent = checkins[s.id] ? '✓' : i + 1;
+
+    const t = document.createElement('span');
+    t.textContent = s.name;
+
+    li.append(n, t);
+
+    li.onclick = () => {
+      closeWalkSheet();
+      map.flyTo({ center: [s.lng, s.lat], zoom: Math.max(map.getZoom(), 17) });
+      selectPlaque(s.id);
+    };
+
+    list.appendChild(li);
+
+  });
+
+}
+
+function openWalkSheet() {
+
+  walkPane = walk ? 'current' : 'create';
+
+  $('walkMsg').hidden = true;
+  $('walkSheet').hidden = false;
+
+  renderWalkSheet();
+
+}
+
+function closeWalkSheet() {
+  $('walkSheet').hidden = true;
+}
+
+function walkError(msg) {
+  const el = $('walkMsg');
+  el.textContent = msg;
+  el.hidden = !msg;
+}
+
+async function runCreate(startOverride) {
+
+  if (walkBusy) return;
+
+  walkBusy = true;
+  walkError('');
+  renderWalkSheet();
+
+  try {
+
+    const note = await createWalk(startOverride);
+
+    walkBusy = false;
+    walkPane = 'current';
+    closeWalkSheet();
+
+    toast(note || 'Walk created');
+
+  } catch(e) {
+
+    walkBusy = false;
+    walkPane = walk ? walkPane : 'create';
+    renderWalkSheet();
+    walkError(e.message || 'Could not create a walk');
+
+  }
+
+  walkBusy = false;
+
+}
+
+$('walkFab').onclick = openWalkSheet;
+$('walkClose').onclick = closeWalkSheet;
+$('walkSheet').addEventListener('click', e => { if (e.target === $('walkSheet')) closeWalkSheet(); });
+$('walkBarMain').onclick = () => {
+  const prog = walkProgress();
+  if (prog && prog.next) {
+    map.flyTo({ center: [prog.next.lng, prog.next.lat], zoom: Math.max(map.getZoom(), 17) });
+    selectPlaque(prog.next.id);
+  }
+};
+$('walkBarMenu').onclick = openWalkSheet;
+
+$('walkLength').onclick = e => {
+  const c = e.target.closest('.chip');
+  if (c) { walkParams.km = Number(c.dataset.km); renderWalkSheet(); }
+};
+$('walkLoop').onclick = e => {
+  const c = e.target.closest('.chip');
+  if (c) { walkParams.loop = c.dataset.loop === '1'; renderWalkSheet(); }
+};
+$('walkStart').onclick = e => {
+  const c = e.target.closest('.chip');
+  if (c && !c.disabled) { walkParams.start = c.dataset.start; renderWalkSheet(); }
+};
+
+$('walkGo').onclick = () => runCreate();
+
+$('walkShuffle').onclick = () => {
+  if (!walk) return;
+  walkParams.km = walk.params.km;
+  walkParams.loop = walk.params.loop;
+  runCreate(walk.start);
+};
+
+$('walkUpgrade').onclick = upgradeWalk;
+
+$('walkNew').onclick = () => {
+  walkPane = 'create';
+  walkError('');
+  renderWalkSheet();
+};
+
+$('walkClear').onclick = () => {
+  walk = null;
+  saveWalk();
+  renderWalk(false);
+  updateWalkUI();
+  walkPane = 'create';
+  closeWalkSheet();
+  toast('Walk cleared');
+};
 
 
 // ======================================================
