@@ -515,6 +515,58 @@ button:disabled {
   font-size: 9px !important;
 }
 
+/* ---------- Wikipedia ---------- */
+
+.wiki { margin: 18px 0 6px; }
+
+.wiki-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+
+.wiki-chip {
+  border: 1.5px solid var(--border);
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.wiki-chip.active { border-color: var(--blue); background: #eaf2fb; color: var(--blue-dark); }
+
+.wiki-card {
+  background: #f6f8fb;
+  border-left: 4px solid var(--blue);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.wiki-title { font-weight: 700; font-size: 15px; }
+
+.wiki-desc { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+
+.wiki-card p { margin: 6px 0; }
+
+.wiki-more {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue);
+  cursor: pointer;
+}
+
+.wiki-foot { margin-top: 8px; font-size: 11px; color: var(--muted); }
+
+.wiki-foot a { color: var(--blue); font-weight: 600; }
+
+.wiki-note { color: var(--muted); }
+
 /* ---------- Walks ---------- */
 
 .map-workspace { position: relative; }
@@ -1128,6 +1180,11 @@ img.failed {
 
       <div id="detailInscription"></div>
 
+      <section class="wiki" id="wikiSection" hidden>
+        <div class="wiki-chips" id="wikiChips"></div>
+        <div class="wiki-card" id="wikiCard"></div>
+      </section>
+
       <a id="detailLink" class="source-link" target="_blank" rel="noopener" hidden>View on Open Plaques →</a>
 
       <div class="detail-status">
@@ -1218,7 +1275,7 @@ img.failed {
 // ======================================================
 
 const PLAQUES_URL =
-  'https://mapsmania.github.io/blueplaques/blueplaques.json';
+  'https://mapsmania.github.io/blueplaques/blueplaques_clean.json';
 
 const STYLE_URL =
   'https://tiles.openfreemap.org/styles/positron'; 
@@ -1499,6 +1556,11 @@ function normalisePlaque(p) {
       thumbnail: p.thumbnail_url || photo.thumbnail_url || '',
       credit: decodeEntities(photo.attribution || ''),
       uri: p.uri || '',
+      wiki: (p.wikipedia_links || [])
+        .filter(l => l && l.url)
+        .map(l => ({ title: l.title || 'Wikipedia', url: l.url }))
+        .filter((l, i, a) => a.findIndex(x => x.url === l.url) === i)
+        .slice(0, 5),
       colour: String(p.colour_name || '').trim().toLowerCase()
     }
 
@@ -2527,6 +2589,8 @@ function doCheckin(verified) {
 
   preloadPhoto(selected);
 
+  prefetchWiki(selected);
+
   updateWalkUI();
 
   updateProgress();
@@ -2633,6 +2697,8 @@ function renderDetail() {
 
   $('detailManual').style.display =
     seen ? 'none' : '';
+
+  renderWiki();
 
 }
 
@@ -2926,6 +2992,288 @@ $('homeLocate').onclick = startLocating;
 // ======================================================
 
 loadPlaques();
+
+
+// ======================================================
+// WIKIPEDIA
+// ======================================================
+//
+// Each plaque can link to Wikipedia pages. We show the page's short
+// description and the opening sentences (from the REST summary API),
+// with a "Show more" for the full lead paragraph and a link to the article.
+// The service worker caches summaries, so plaques you've viewed or checked
+// in at stay readable offline. Text is CC BY-SA 4.0, so we credit it.
+
+const wikiResults = new Map();          // url -> successful result
+let wikiState = { id: null, token: 0 };
+
+function wikiEndpoint(link) {
+
+  try {
+
+    const u = new URL(link.url);
+
+    if (!/(^|\.)wikipedia\.org$/.test(u.hostname)) return null;
+
+    const m = u.pathname.match(/^\/wiki\/(.+)$/);
+
+    if (!m) return null;
+
+    return u.origin + '/api/rest_v1/page/summary/' +
+      encodeURIComponent(decodeURIComponent(m[1]));
+
+  } catch(e) {
+    return null;
+  }
+
+}
+
+async function fetchWiki(link) {
+
+  if (wikiResults.has(link.url)) return wikiResults.get(link.url);
+
+  const endpoint = wikiEndpoint(link);
+
+  if (!endpoint) return { status: 'missing' };
+
+  try {
+
+    const res = await fetch(endpoint);
+
+    if (res.status === 404) return { status: 'missing' };
+
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+
+    const data = await res.json();
+
+    const out = {
+      status: data.type === 'disambiguation' ? 'disambiguation' : 'ok',
+      data
+    };
+
+    wikiResults.set(link.url, out);
+
+    return out;
+
+  } catch(e) {
+    return { status: 'offline' };
+  }
+
+}
+
+function prefetchWiki(feature) {
+
+  ((feature && feature.properties.wiki) || [])
+    .slice(0, 2)
+    .forEach(l => fetchWiki(l));
+
+}
+
+// A few opening sentences, not the whole lead.
+
+function shortExtract(text, maxChars = 420, maxSentences = 3) {
+
+  const sentences = text.split(/(?<=[.!?])\s+(?=[A-Z"“])/);
+
+  let out = '';
+  let n = 0;
+
+  for (const s of sentences) {
+
+    if (n >= maxSentences) break;
+
+    if (out && (out + ' ' + s).length > maxChars) break;
+
+    out = out ? out + ' ' + s : s;
+
+    n++;
+
+  }
+
+  return out || text.slice(0, maxChars);
+
+}
+
+function wikiLink(href, text) {
+
+  const a = document.createElement('a');
+  a.href = href;
+  a.textContent = text;
+  a.target = '_blank';
+  a.rel = 'noopener';
+
+  return a;
+
+}
+
+function paintWikiCard(link, result) {
+
+  const card = $('wikiCard');
+
+  card.innerHTML = '';
+
+  const note = text => {
+    const p = document.createElement('p');
+    p.className = 'wiki-note';
+    p.textContent = text;
+    card.appendChild(p);
+  };
+
+  const readMore = () => {
+    const foot = document.createElement('div');
+    foot.className = 'wiki-foot';
+    foot.appendChild(wikiLink(link.url, 'Read on Wikipedia →'));
+    card.appendChild(foot);
+  };
+
+  if (result.status === 'offline') {
+
+    note("Wikipedia isn't available offline for this plaque yet. Open it once while online to save it.");
+
+    const retry = document.createElement('button');
+    retry.className = 'wiki-more';
+    retry.textContent = 'Try again';
+    retry.onclick = () => showWiki(wikiState.idx);
+    card.appendChild(retry);
+
+    return;
+
+  }
+
+  if (result.status === 'missing') {
+    note('No Wikipedia summary found for “' + link.title + '”.');
+    readMore();
+    return;
+  }
+
+  if (result.status === 'disambiguation') {
+    note('“' + link.title + '” could mean several things on Wikipedia.');
+    readMore();
+    return;
+  }
+
+  const d = result.data;
+
+  const title = document.createElement('div');
+  title.className = 'wiki-title';
+  title.textContent = d.title || link.title;
+  card.appendChild(title);
+
+  if (d.description) {
+    const desc = document.createElement('div');
+    desc.className = 'wiki-desc';
+    desc.textContent = d.description;
+    card.appendChild(desc);
+  }
+
+  const full = (d.extract || '').trim();
+  const short = shortExtract(full);
+
+  const p = document.createElement('p');
+  p.textContent = short;
+  card.appendChild(p);
+
+  if (full.length > short.length + 10) {
+
+    const more = document.createElement('button');
+    more.className = 'wiki-more';
+    more.textContent = 'Show more';
+
+    let expanded = false;
+
+    more.onclick = () => {
+      expanded = !expanded;
+      p.textContent = expanded ? full : short;
+      more.textContent = expanded ? 'Show less' : 'Show more';
+    };
+
+    card.appendChild(more);
+
+  }
+
+  const foot = document.createElement('div');
+  foot.className = 'wiki-foot';
+  foot.append(
+    'From Wikipedia, ',
+    wikiLink('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 4.0'),
+    ' · ',
+    wikiLink((d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page) || link.url,
+      'Read the full article →')
+  );
+  card.appendChild(foot);
+
+}
+
+async function showWiki(i) {
+
+  const links = selected.properties.wiki;
+
+  const link = links[i];
+
+  const token = ++wikiState.token;
+
+  wikiState.idx = i;
+
+  document.querySelectorAll('.wiki-chip').forEach((c, k) =>
+    c.classList.toggle('active', k === i));
+
+  const cached = wikiResults.get(link.url);
+
+  if (cached) {
+    paintWikiCard(link, cached);
+    return;
+  }
+
+  $('wikiCard').innerHTML = '<p class="wiki-note">Loading from Wikipedia…</p>';
+
+  const result = await fetchWiki(link);
+
+  if (token !== wikiState.token) return;
+
+  paintWikiCard(link, result);
+
+}
+
+// Called from renderDetail (which also runs on every GPS update),
+// so it only rebuilds when a different plaque is shown.
+
+function renderWiki() {
+
+  const sec = $('wikiSection');
+
+  const links = (selected && selected.properties.wiki) || [];
+
+  if (!links.length) {
+    sec.hidden = true;
+    wikiState.id = null;
+    return;
+  }
+
+  if (wikiState.id === selected.properties.id) return;
+
+  wikiState.id = selected.properties.id;
+
+  sec.hidden = false;
+
+  const chips = $('wikiChips');
+
+  chips.innerHTML = '';
+
+  chips.hidden = links.length < 2;
+
+  links.forEach((l, i) => {
+
+    const b = document.createElement('button');
+    b.className = 'wiki-chip';
+    b.textContent = l.title;
+    b.onclick = () => showWiki(i);
+    chips.appendChild(b);
+
+  });
+
+  showWiki(0);
+
+}
 
 
 // ======================================================
