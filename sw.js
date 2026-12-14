@@ -37,8 +37,8 @@ const SHELL = [
   './manifest.webmanifest',
   './vendor/maplibre-gl.js',
   './vendor/maplibre-gl.css',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
+  './icons/192.png',
+  './icons/512.png',
   './icons/apple-touch-icon.png'
 ];
 
