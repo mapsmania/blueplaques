@@ -567,6 +567,62 @@ button:disabled {
 
 .wiki-note { color: var(--muted); }
 
+/* ---------- Review mode ---------- */
+
+.wiki-review {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.flag-btn {
+  border: 1.5px solid #c0392b;
+  background: #fff;
+  color: #c0392b;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.flag-btn.flagged { background: #c0392b; color: #fff; }
+
+.review-home {
+  margin-top: 20px;
+  padding: 10px 12px;
+  background: #fdecea;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #8a1c10;
+}
+
+.review-list { list-style: none; margin: 12px 0; padding: 0; }
+
+.review-list li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.review-list li span { flex: 1; min-width: 0; }
+
+.review-list small { display: block; color: var(--muted); font-size: 12px; }
+
+.review-list button {
+  background: none;
+  border: 0;
+  font-size: 18px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
 /* ---------- Walks ---------- */
 
 .map-workspace { position: relative; }
@@ -1076,6 +1132,11 @@ img.failed {
 
       </section>
 
+      <div class="review-home" id="reviewHome" hidden>
+        <strong>Review mode</strong> ·
+        <button class="text-button" id="reviewHomeOpen"></button>
+      </div>
+
       <div class="offline-status" id="offlineStatus"></div>
 
       <footer class="credits">
@@ -1183,6 +1244,10 @@ img.failed {
       <section class="wiki" id="wikiSection" hidden>
         <div class="wiki-chips" id="wikiChips"></div>
         <div class="wiki-card" id="wikiCard"></div>
+        <div class="wiki-review" id="wikiReview" hidden>
+          <button class="flag-btn" id="wikiFlag"></button>
+          <button class="text-button" id="wikiReviewOpen"></button>
+        </div>
       </section>
 
       <a id="detailLink" class="source-link" target="_blank" rel="noopener" hidden>View on Open Plaques →</a>
@@ -1258,6 +1323,20 @@ img.failed {
         <button class="secondary" id="walkNew">New walk</button>
         <button class="secondary" id="walkClear">Clear walk</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<div id="reviewSheet" class="walk-sheet" hidden>
+  <div class="walk-card" role="dialog" aria-label="Flagged Wikipedia links">
+    <button class="walk-close" id="reviewClose" aria-label="Close">✕</button>
+    <h2>Flagged Wikipedia links</h2>
+    <p class="muted" id="reviewCount"></p>
+    <ul class="review-list" id="reviewList"></ul>
+    <div class="walk-actions">
+      <button class="primary" id="reviewDownload">Download JSON</button>
+      <button class="secondary" id="reviewCopy">Copy JSON</button>
+      <button class="secondary" id="reviewClear">Clear all</button>
     </div>
   </div>
 </div>
@@ -1741,11 +1820,11 @@ window.addEventListener('popstate', e => {
   backGuardActive = false;
 
   // 1. An open sheet closes first.
-  const sheet = $('walkSheet');
+  const sheet = [$('walkSheet'), $('reviewSheet')].find(el => el && !el.hidden);
 
-  if (sheet && !sheet.hidden) {
-    closeWalkSheet();
-    ensureBackGuard();
+  if (sheet) {
+    sheet.hidden = true;
+    if (currentView !== 'home') ensureBackGuard();
     return;
   }
 
@@ -3298,6 +3377,10 @@ async function showWiki(i) {
 
   wikiState.idx = i;
 
+  $('wikiReview').hidden = !reviewMode;
+
+  updateReviewUI();
+
   document.querySelectorAll('.wiki-chip').forEach((c, k) =>
     c.classList.toggle('active', k === i));
 
@@ -3356,6 +3439,246 @@ function renderWiki() {
   });
 
   showWiki(0);
+
+}
+
+
+// ======================================================
+// REVIEW MODE  (open the app with ?review=1)
+// ======================================================
+//
+// For spotting wrong Wikipedia matches. Adds a "Flag bad link" button under
+// each Wikipedia card. Flags are saved in localStorage (per plaque + link)
+// and can be exported as JSON: a list of plaque IDs plus the details.
+
+const reviewMode = new URLSearchParams(location.search).get('review') === '1';
+
+const FLAGS_KEY = 'blueplaques.wikiflags.v1';
+
+let wikiFlags = loadFlags();
+
+function loadFlags() {
+
+  try {
+    const f = JSON.parse(localStorage.getItem(FLAGS_KEY));
+    return f && typeof f === 'object' && !Array.isArray(f) ? f : {};
+  } catch(e) {
+    return {};
+  }
+
+}
+
+function saveFlags() {
+
+  try {
+    localStorage.setItem(FLAGS_KEY, JSON.stringify(wikiFlags));
+  } catch(e) {
+    toast('Could not save flags');
+  }
+
+}
+
+function flagKey(id, url) {
+  return id + '|' + url;
+}
+
+function currentWikiLink() {
+
+  if (!selected) return null;
+
+  const links = selected.properties.wiki || [];
+
+  return links[wikiState.idx] || null;
+
+}
+
+function updateReviewUI() {
+
+  if (!reviewMode) return;
+
+  const n = Object.keys(wikiFlags).length;
+
+  const label = '🚩 ' + n + ' flagged · Export';
+
+  $('wikiReviewOpen').textContent = label;
+  $('reviewHomeOpen').textContent = label;
+
+  const link = currentWikiLink();
+
+  const flagged = !!(link && wikiFlags[flagKey(selected.properties.id, link.url)]);
+
+  $('wikiFlag').textContent = flagged ? '🚩 Flagged (undo)' : '🚩 Flag bad link';
+  $('wikiFlag').classList.toggle('flagged', flagged);
+
+  if (!$('reviewSheet').hidden) renderReviewSheet();
+
+}
+
+function toggleFlag() {
+
+  const link = currentWikiLink();
+
+  if (!link) return;
+
+  const key = flagKey(selected.properties.id, link.url);
+
+  if (wikiFlags[key]) {
+    delete wikiFlags[key];
+  } else {
+    wikiFlags[key] = {
+      id: selected.properties.id,
+      plaque: getTitle(selected),
+      title: link.title,
+      url: link.url,
+      flagged: new Date().toISOString()
+    };
+  }
+
+  saveFlags();
+  updateReviewUI();
+
+}
+
+function flagsExport() {
+
+  const flags = Object.values(wikiFlags)
+    .sort((a, b) => a.id - b.id || a.url.localeCompare(b.url));
+
+  return {
+    exported: new Date().toISOString(),
+    count: flags.length,
+    ids: [...new Set(flags.map(f => f.id))],
+    flags
+  };
+
+}
+
+function renderReviewSheet() {
+
+  const flags = flagsExport().flags;
+
+  $('reviewCount').textContent = flags.length
+    ? flags.length + ' link' + (flags.length === 1 ? '' : 's') + ' flagged on ' +
+      new Set(flags.map(f => f.id)).size + ' plaque(s). Saved on this device.'
+    : 'Nothing flagged yet. Open a plaque and tap “Flag bad link” under its Wikipedia card.';
+
+  const list = $('reviewList');
+
+  list.innerHTML = '';
+
+  flags.forEach(f => {
+
+    const li = document.createElement('li');
+
+    const text = document.createElement('span');
+    text.textContent = f.id + ' · ' + f.plaque;
+
+    const small = document.createElement('small');
+    small.textContent = f.title;
+    text.appendChild(small);
+
+    const del = document.createElement('button');
+    del.textContent = '✕';
+    del.setAttribute('aria-label', 'Remove flag');
+    del.onclick = () => {
+      delete wikiFlags[flagKey(f.id, f.url)];
+      saveFlags();
+      updateReviewUI();
+      renderReviewSheet();
+    };
+
+    li.append(text, del);
+
+    list.appendChild(li);
+
+  });
+
+  $('reviewDownload').disabled = !flags.length;
+  $('reviewCopy').disabled = !flags.length;
+  $('reviewClear').disabled = !flags.length;
+
+}
+
+function openReviewSheet() {
+
+  ensureBackGuard();
+
+  $('reviewSheet').hidden = false;
+
+  renderReviewSheet();
+
+}
+
+function closeReviewSheet() {
+
+  $('reviewSheet').hidden = true;
+
+  // The guard entry belongs to the screen underneath; at Home there is none.
+  if (currentView === 'home') dropBackGuard();
+
+}
+
+if (reviewMode) {
+
+  $('reviewHome').hidden = false;
+
+  $('wikiFlag').onclick = toggleFlag;
+  $('wikiReviewOpen').onclick = openReviewSheet;
+  $('reviewHomeOpen').onclick = openReviewSheet;
+  $('reviewClose').onclick = closeReviewSheet;
+
+  $('reviewSheet').addEventListener('click', e => {
+    if (e.target === $('reviewSheet')) closeReviewSheet();
+  });
+
+  $('reviewDownload').onclick = () => {
+
+    const blob = new Blob([JSON.stringify(flagsExport(), null, 2)], { type: 'application/json' });
+
+    const a = document.createElement('a');
+
+    a.href = URL.createObjectURL(blob);
+    a.download = 'getplaqued-bad-wikipedia-links-' +
+      new Date().toISOString().slice(0, 10) + '.json';
+
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+
+  };
+
+  $('reviewCopy').onclick = async () => {
+
+    const text = JSON.stringify(flagsExport(), null, 2);
+
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('Copied to clipboard');
+    } catch(e) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand && document.execCommand('copy');
+      ta.remove();
+      toast(ok ? 'Copied to clipboard' : 'Copy failed: use Download instead');
+    }
+
+  };
+
+  $('reviewClear').onclick = () => {
+
+    if (!confirm('Remove all flags from this device?')) return;
+
+    wikiFlags = {};
+    saveFlags();
+    updateReviewUI();
+
+  };
+
+  updateReviewUI();
 
 }
 
