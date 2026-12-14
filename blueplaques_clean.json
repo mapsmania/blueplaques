@@ -26491,21 +26491,8 @@
         "attribution": "&copy; Spudgun67 on Wikimedia Commons CC BY-SA 4.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Sir Robert Fitzwygram, 2nd Baronet",
-        "url": "https://en.wikipedia.org/wiki/Sir_Robert_Fitzwygram,_2nd_Baronet",
-        "pageid": 21420895,
-        "matched_query": "Robert Wigram MP 1st Baronet"
-      },
-      {
-        "title": "Clive Wigram, 1st Baron Wigram",
-        "url": "https://en.wikipedia.org/wiki/Clive_Wigram,_1st_Baron_Wigram",
-        "pageid": 3643905,
-        "matched_query": "Robert Wigram"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Sir_Robert_Fitzwygram,_2nd_Baronet"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 9012,
@@ -27408,15 +27395,8 @@
         "attribution": "&copy; Maureen Barlin on Flickr CC BY-NC-ND 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "John Thorpe",
-        "url": "https://en.wikipedia.org/wiki/John_Thorpe",
-        "pageid": 3028461,
-        "matched_query": "John Thorpe"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/John_Thorpe"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 9391,
@@ -29691,15 +29671,8 @@
         "attribution": "&copy; Simon Harriyott on Flickr CC BY 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Harrogate",
-        "url": "https://en.wikipedia.org/wiki/Harrogate",
-        "pageid": 266660,
-        "matched_query": "The Strongest Link. The Royal Air Force Station motto commemorates all service a"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Harrogate"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 10455,
@@ -52620,15 +52593,8 @@
         "attribution": "&copy; Warren Bennett on Wikimedia Commons CC BY-SA 4.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Great British Railway Journeys",
-        "url": "https://en.wikipedia.org/wiki/Great_British_Railway_Journeys",
-        "pageid": 25703826,
-        "matched_query": "Chislehurst Caves. People came from across London and north west Kent to shelter"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Great_British_Railway_Journeys"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 95,
@@ -85818,15 +85784,8 @@
         "attribution": "&copy; Spudgun67 on Wikimedia Commons CC BY-SA 4.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Huguenots",
-        "url": "https://en.wikipedia.org/wiki/Huguenots",
-        "pageid": 75899,
-        "matched_query": "This site was the location for the first known Eid prayers in London in 1894."
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Huguenots"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 507,
@@ -88421,15 +88380,8 @@
         "attribution": "&copy; Nick Harrison on Flickr CC BY-NC-SA 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Kew Gardens",
-        "url": "https://en.wikipedia.org/wiki/Kew_Gardens",
-        "pageid": 25086311,
-        "matched_query": "Rainham Library Time Capsule"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Kew_Gardens"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 30605,
@@ -88485,15 +88437,8 @@
         "attribution": "&copy; Nick Harrison on Flickr CC BY-NC-SA 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Rylands v Fletcher",
-        "url": "https://en.wikipedia.org/wiki/Rylands_v_Fletcher",
-        "pageid": 2004447,
-        "matched_query": "Rainham Chemical Works"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Rylands_v_Fletcher"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 2,
