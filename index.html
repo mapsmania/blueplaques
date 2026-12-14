@@ -1646,6 +1646,11 @@ function showView(view) {
 
   currentView = view;
 
+  // Keep the browser history in step so the phone's back button works.
+
+  if (view === 'home') dropBackGuard();
+  else ensureBackGuard();
+
   if (view === 'map') {
 
     initializeMap();
@@ -1670,6 +1675,85 @@ function showView(view) {
   }
 
 }
+
+
+// ======================================================
+// PHONE BACK BUTTON
+// ======================================================
+//
+// Home is the base history entry. Whenever we're on another screen (or the
+// walk sheet is open) we keep one extra "guard" entry on top of it. Pressing
+// the phone's back button consumes the guard; we catch that and do exactly
+// what the on-screen Back buttons do. On the home screen there's no guard,
+// so back leaves the app as normal.
+
+let backGuardActive = false;
+let ignoreNextPop = false;
+
+try {
+  history.replaceState({ root: true }, '');
+} catch(e) {}
+
+function ensureBackGuard() {
+
+  if (backGuardActive) return;
+
+  try {
+    history.pushState({ guard: true }, '');
+    backGuardActive = true;
+  } catch(e) {}
+
+}
+
+function dropBackGuard() {
+
+  if (!backGuardActive) return;
+
+  backGuardActive = false;
+  ignoreNextPop = true;
+
+  // Safety: never leave the flag stuck if no popstate arrives.
+  setTimeout(() => { ignoreNextPop = false; }, 600);
+
+  history.back();
+
+}
+
+window.addEventListener('popstate', e => {
+
+  if (ignoreNextPop) {
+    ignoreNextPop = false;
+    return;
+  }
+
+  // Forward button landed on a guard we no longer need: step back off it.
+  if (e.state && e.state.guard) {
+    backGuardActive = false;
+    ignoreNextPop = true;
+    setTimeout(() => { ignoreNextPop = false; }, 600);
+    history.back();
+    return;
+  }
+
+  if (!backGuardActive) return;
+
+  // The guard was consumed by the phone's back button.
+  backGuardActive = false;
+
+  // 1. An open sheet closes first.
+  const sheet = $('walkSheet');
+
+  if (sheet && !sheet.hidden) {
+    closeWalkSheet();
+    ensureBackGuard();
+    return;
+  }
+
+  // 2. Otherwise do what the on-screen Back button does.
+  if (currentView === 'map') showView('home');
+  else if (currentView === 'detail') showView(previousView);
+
+});
 
 
 $('openMap').onclick = () => {
