@@ -29563,15 +29563,8 @@
         "attribution": "&copy; TonyMo22 on Flickr CC BY-NC-SA 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Bradley James",
-        "url": "https://en.wikipedia.org/wiki/Bradley_James",
-        "pageid": 19487892,
-        "matched_query": "James Bradley"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Bradley_James"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 11310,
@@ -91925,15 +91918,8 @@
         "attribution": "&copy; Nick Harrison on Flickr CC BY-NC-SA 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Jonathan Yardley",
-        "url": "https://en.wikipedia.org/wiki/Jonathan_Yardley",
-        "pageid": 8029041,
-        "matched_query": "Yardley"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Jonathan_Yardley"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 53587,
@@ -122428,93 +122414,8 @@
         "attribution": "&copy; Spudgun67 on Wikimedia Commons CC BY-SA 4.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Alan Hale Jr.",
-        "url": "https://en.wikipedia.org/wiki/Alan_Hale_Jr.",
-        "pageid": 565927,
-        "matched_query": "Alf Bridgeman"
-      },
-      {
-        "title": "Laocoön (Blake)",
-        "url": "https://en.wikipedia.org/wiki/Laoco%C3%B6n_(Blake)",
-        "pageid": 79170260,
-        "matched_query": "Fred Chilvers"
-      },
-      {
-        "title": "Rosemary Nicols",
-        "url": "https://en.wikipedia.org/wiki/Rosemary_Nicols",
-        "pageid": 3797152,
-        "matched_query": "Hugh Dicken"
-      },
-      {
-        "title": "Ted Dunn",
-        "url": "https://en.wikipedia.org/wiki/Ted_Dunn",
-        "pageid": 58942339,
-        "matched_query": "Ted Dunn"
-      },
-      {
-        "title": "Edward Matthew Fenwick",
-        "url": "https://en.wikipedia.org/wiki/Edward_Matthew_Fenwick",
-        "pageid": 56937088,
-        "matched_query": "Matthew Fenwick"
-      },
-      {
-        "title": "Fred Jones (Scooby-Doo)",
-        "url": "https://en.wikipedia.org/wiki/Fred_Jones_(Scooby-Doo)",
-        "pageid": 1155173,
-        "matched_query": "Fred Jones"
-      },
-      {
-        "title": "Long-billed corella",
-        "url": "https://en.wikipedia.org/wiki/Long-billed_corella",
-        "pageid": 525059,
-        "matched_query": "Bill Long"
-      },
-      {
-        "title": "Sid Vicious",
-        "url": "https://en.wikipedia.org/wiki/Sid_Vicious",
-        "pageid": 158287,
-        "matched_query": "Sid Lowings"
-      },
-      {
-        "title": "Tom Odell",
-        "url": "https://en.wikipedia.org/wiki/Tom_Odell",
-        "pageid": 37983257,
-        "matched_query": "George Odell"
-      },
-      {
-        "title": "Love & War (TV series)",
-        "url": "https://en.wikipedia.org/wiki/Love_%26_War_(TV_series)",
-        "pageid": 18608654,
-        "matched_query": "Wally Porter"
-      },
-      {
-        "title": "Frank Swift",
-        "url": "https://en.wikipedia.org/wiki/Frank_Swift",
-        "pageid": 2010527,
-        "matched_query": "Frank Swift"
-      },
-      {
-        "title": "Bill Willis",
-        "url": "https://en.wikipedia.org/wiki/Bill_Willis",
-        "pageid": 1299707,
-        "matched_query": "Bill Willis"
-      },
-      {
-        "title": "The Right Stuff (TV series)",
-        "url": "https://en.wikipedia.org/wiki/The_Right_Stuff_(TV_series)",
-        "pageid": 59916245,
-        "matched_query": "Wally Turley"
-      },
-      {
-        "title": "Boogiepop and Others",
-        "url": "https://en.wikipedia.org/wiki/Boogiepop_and_Others",
-        "pageid": 5634338,
-        "matched_query": "and 10 others"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Alan_Hale_Jr."
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 57328,
