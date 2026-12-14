@@ -9,7 +9,7 @@
  *   Offline map tiles are a separate step (PMTiles).
  */
 
-const VERSION = 'v4';
+const VERSION = 'v5';
 const SHELL_CACHE = 'getplaqued-shell-' + VERSION;
 const DATA_CACHE = 'getplaqued-data';
 const IMAGE_CACHE = 'getplaqued-images';
@@ -19,8 +19,17 @@ const IMAGE_CACHE = 'getplaqued-images';
 const IMAGE_HOSTS = ['commons.wikimedia.org', 'upload.wikimedia.org'];
 const MAX_IMAGES = 400;
 
+// Wikipedia summaries for the plaque detail screen: stale-while-revalidate.
+const WIKI_CACHE = 'getplaqued-wiki';
+const MAX_WIKI = 300;
+
+function isWikiSummary(url) {
+  return /(^|\.)wikipedia\.org$/.test(url.hostname) &&
+    url.pathname.startsWith('/api/rest_v1/page/summary/');
+}
+
 // Keep in sync with PLAQUES_URL in index.html
-const DATA_URL = 'https://mapsmania.github.io/blueplaques/blueplaques.json';
+const DATA_URL = 'https://mapsmania.github.io/blueplaques/blueplaques_clean.json';
 
 const SHELL = [
   './',
@@ -96,6 +105,12 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // Wikipedia summaries
+  if (isWikiSummary(url)) {
+    event.respondWith(staleWhileRevalidate(req, WIKI_CACHE, MAX_WIKI));
+    return;
+  }
+
   // Plaque photos: cache-first
   if (IMAGE_HOSTS.includes(url.hostname)) {
     event.respondWith(cacheImage(req));
@@ -143,7 +158,7 @@ async function cacheImage(req) {
 
     if (res.ok) {
       await cache.put(req.url, res.clone());
-      trimCache(cache);
+      trimCache(cache, MAX_IMAGES);
     }
 
     return res;
@@ -159,26 +174,28 @@ async function cacheImage(req) {
 }
 
 
-async function trimCache(cache) {
+async function trimCache(cache, max) {
 
   const keys = await cache.keys();
 
-  for (let i = 0; i < keys.length - MAX_IMAGES; i++) {
+  for (let i = 0; i < keys.length - max; i++) {
     await cache.delete(keys[i]);
   }
 
 }
 
 
-async function staleWhileRevalidate(req) {
+async function staleWhileRevalidate(req, cacheName = DATA_CACHE, max = 0) {
 
-  const cache = await caches.open(DATA_CACHE);
+  const cache = await caches.open(cacheName);
 
   const cached = await cache.match(req);
 
   const refresh = fetch(req)
     .then(res => {
-      if (res.ok) cache.put(req, res.clone());
+      if (res.ok) {
+        cache.put(req, res.clone()).then(() => max && trimCache(cache, max));
+      }
       return res;
     })
     .catch(() => null);
