@@ -1445,27 +1445,8 @@
         "attribution": "&copy; Nick Harrison on Flickr CC BY-NC-SA 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Howell Township, New Jersey",
-        "url": "https://en.wikipedia.org/wiki/Howell_Township,_New_Jersey",
-        "pageid": 125474,
-        "matched_query": "The Crown, Monmouth Rd"
-      },
-      {
-        "title": "The Crown",
-        "url": "https://en.wikipedia.org/wiki/The_Crown",
-        "pageid": 357357,
-        "matched_query": "The Crown"
-      },
-      {
-        "title": "Monmouth Road",
-        "url": "https://en.wikipedia.org/wiki/Monmouth_Road",
-        "pageid": 46668668,
-        "matched_query": "Monmouth Rd"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Howell_Township,_New_Jersey"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 9993,
@@ -19132,27 +19113,8 @@
         "attribution": "&copy; Spudgun67 on Wikimedia Commons CC BY-SA 4.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Founder's Hall (Lancaster, Massachusetts)",
-        "url": "https://en.wikipedia.org/wiki/Founder%27s_Hall_(Lancaster,_Massachusetts)",
-        "pageid": 18445925,
-        "matched_query": "Founders Hall"
-      },
-      {
-        "title": "Kaisando",
-        "url": "https://en.wikipedia.org/wiki/Kaisando",
-        "pageid": 16597531,
-        "matched_query": "Founder's Hall"
-      },
-      {
-        "title": "Rock and Roll Hall of Fame",
-        "url": "https://en.wikipedia.org/wiki/Rock_and_Roll_Hall_of_Fame",
-        "pageid": 58902,
-        "matched_query": "Founders Hall and Founder's Hall"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Founder%27s_Hall_(Lancaster,_Massachusetts)"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 4704,
@@ -21532,15 +21494,8 @@
         "attribution": "&copy; Simon Harriyott on Flickr CC BY 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Crosskeys Inn",
-        "url": "https://en.wikipedia.org/wiki/Crosskeys_Inn",
-        "pageid": 21957653,
-        "matched_query": "Crosskeys Inn"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Crosskeys_Inn"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 6120,
@@ -22096,15 +22051,8 @@
         "attribution": "&copy; Julian Osley on Geograph CC BY-SA 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Retford",
-        "url": "https://en.wikipedia.org/wiki/Retford",
-        "pageid": 381079,
-        "matched_query": "Opposite this spot stood the Spital Pulpit Cross (plaque not yet erected)"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Retford"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 6188,
@@ -22128,21 +22076,8 @@
         "attribution": "&copy; Spudgun67 on Wikimedia Commons CC BY-SA 4.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Friday Street, Surrey",
-        "url": "https://en.wikipedia.org/wiki/Friday_Street,_Surrey",
-        "pageid": 36171051,
-        "matched_query": "Friday Street"
-      },
-      {
-        "title": "London",
-        "url": "https://en.wikipedia.org/wiki/London",
-        "pageid": 17867,
-        "matched_query": "London"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Friday_Street,_Surrey"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 6212,
@@ -31169,21 +31104,8 @@
         "attribution": "&copy; Simon Harriyott on Flickr CC BY 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Cutlers' Hall",
-        "url": "https://en.wikipedia.org/wiki/Cutlers%27_Hall",
-        "pageid": 3251504,
-        "matched_query": "Cutlers' Hall, London"
-      },
-      {
-        "title": "London",
-        "url": "https://en.wikipedia.org/wiki/London",
-        "pageid": 17867,
-        "matched_query": "London"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Cutlers%27_Hall"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 4234,
@@ -31886,12 +31808,6 @@
         "url": "https://en.wikipedia.org/wiki/Prime_meridian",
         "pageid": 50225,
         "matched_query": "Bradley Meridian"
-      },
-      {
-        "title": "Bradley James",
-        "url": "https://en.wikipedia.org/wiki/Bradley_James",
-        "pageid": 19487892,
-        "matched_query": "James Bradley"
       },
       {
         "title": "United Kingdom Ordnance Survey Zero Meridian",
@@ -37709,15 +37625,8 @@
         "attribution": "&copy; Nick Harrison on Flickr CC BY-NC-SA 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Mason–Dixon line",
-        "url": "https://en.wikipedia.org/wiki/Mason%E2%80%93Dixon_line",
-        "pageid": 82334,
-        "matched_query": "Boundary Line"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Mason%E2%80%93Dixon_line"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 125,
@@ -39084,15 +38993,8 @@
         "attribution": "&copy; Spudgun67 on Wikimedia Commons CC BY-SA 4.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Grosse Pointe",
-        "url": "https://en.wikipedia.org/wiki/Grosse_Pointe",
-        "pageid": 654237,
-        "matched_query": "Bellmoor"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Grosse_Pointe"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 49153,
@@ -46883,15 +46785,8 @@
         "attribution": "&copy; Spudgun67 on Wikimedia Commons CC BY-SA 4.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "John Innes Centre",
-        "url": "https://en.wikipedia.org/wiki/John_Innes_Centre",
-        "pageid": 577974,
-        "matched_query": "John Innes"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/John_Innes_Centre"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 228,
@@ -48877,15 +48772,8 @@
         "attribution": "&copy; Nick Harrison on Flickr CC BY-NC-SA 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Chatham Dockyard",
-        "url": "https://en.wikipedia.org/wiki/Chatham_Dockyard",
-        "pageid": 769884,
-        "matched_query": "Surrey Commercial Docks Superintendent's Office"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Chatham_Dockyard"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 9985,
@@ -52485,15 +52373,8 @@
         "attribution": "&copy; Nick Harrison on Flickr CC BY-NC-SA 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Red Bull Racing",
-        "url": "https://en.wikipedia.org/wiki/Red_Bull_Racing",
-        "pageid": 1173193,
-        "matched_query": "Bull Engine"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Red_Bull_Racing"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 4358,
@@ -59952,15 +59833,8 @@
     "thumbnail_url": null,
     "people": [],
     "photos": [],
-    "wikipedia_links": [
-      {
-        "title": "Pacific Gas and Electric Company",
-        "url": "https://en.wikipedia.org/wiki/Pacific_Gas_and_Electric_Company",
-        "pageid": 692722,
-        "matched_query": "Post Office Underground Railway Opened 5 December 1927. The first automatic elec"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Pacific_Gas_and_Electric_Company"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 8962,
@@ -60050,15 +59924,8 @@
     "thumbnail_url": null,
     "people": [],
     "photos": [],
-    "wikipedia_links": [
-      {
-        "title": "Louvre",
-        "url": "https://en.wikipedia.org/wiki/Louvre",
-        "pageid": 17546,
-        "matched_query": "Gerard’s Hall destroyed in the Great Fire 1666 (plaque not yet erected)"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Louvre"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 433,
@@ -61035,15 +60902,8 @@
         "attribution": "&copy; Nick Harrison on Flickr CC BY-NC-SA 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Castle Plaza",
-        "url": "https://en.wikipedia.org/wiki/Castle_Plaza",
-        "pageid": 12940137,
-        "matched_query": "Castle Tavern"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Castle_Plaza"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 43446,
@@ -63763,15 +63623,8 @@
         "attribution": "&copy; Nick Harrison on Flickr CC BY-NC-SA 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Maiden Lane Bridge",
-        "url": "https://en.wikipedia.org/wiki/Maiden_Lane_Bridge",
-        "pageid": 23744321,
-        "matched_query": "Maiden Lane Bridge"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Maiden_Lane_Bridge"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 465,
@@ -64544,15 +64397,8 @@
         "attribution": "&copy; Elliott Brown on Flickr CC BY-NC-SA 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Camden, New Jersey",
-        "url": "https://en.wikipedia.org/wiki/Camden,_New_Jersey",
-        "pageid": 102775,
-        "matched_query": "Camden"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Camden,_New_Jersey"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 41101,
@@ -68823,15 +68669,8 @@
         "attribution": "&copy; Spudgun67 on Wikimedia Commons CC BY-SA 4.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Khorramdarreh",
-        "url": "https://en.wikipedia.org/wiki/Khorramdarreh",
-        "pageid": 32947699,
-        "matched_query": "Minoo Jalali"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Khorramdarreh"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 42213,
@@ -70129,15 +69968,8 @@
         "attribution": "&copy; Nick Harrison on Flickr CC BY-NC-SA 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "History of Cinema Museum",
-        "url": "https://en.wikipedia.org/wiki/History_of_Cinema_Museum",
-        "pageid": 43700084,
-        "matched_query": "Akram Miknas"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/History_of_Cinema_Museum"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 237,
@@ -75991,15 +75823,8 @@
         "attribution": "&copy; Spudgun67 on Wikimedia Commons CC BY-SA 4.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Blackfriars Priory School",
-        "url": "https://en.wikipedia.org/wiki/Blackfriars_Priory_School",
-        "pageid": 4721774,
-        "matched_query": "Priory of the Blackfriars"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Blackfriars_Priory_School"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 8593,
@@ -76157,15 +75982,8 @@
         "attribution": "&copy; Spudgun67 on Wikimedia Commons CC BY-SA 4.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Metropolitan Borough of Barnsley",
-        "url": "https://en.wikipedia.org/wiki/Metropolitan_Borough_of_Barnsley",
-        "pageid": 635543,
-        "matched_query": "Highgate Primary School"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Metropolitan_Borough_of_Barnsley"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 6036,
@@ -77826,15 +77644,8 @@
         "attribution": "&copy; Nick Harrison on Flickr CC BY-NC-SA 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Christ Church Cathedral, Dublin",
-        "url": "https://en.wikipedia.org/wiki/Christ_Church_Cathedral,_Dublin",
-        "pageid": 264289,
-        "matched_query": "Priory of the Holy Trinity"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Christ_Church_Cathedral,_Dublin"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 6258,
@@ -79385,21 +79196,8 @@
         "attribution": "&copy; Brian Cooper on Flickr CC BY 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "East Linton railway station",
-        "url": "https://en.wikipedia.org/wiki/East_Linton_railway_station",
-        "pageid": 35209227,
-        "matched_query": "Ian Jones CEng MIMechE"
-      },
-      {
-        "title": "Ian Jones-Quartey",
-        "url": "https://en.wikipedia.org/wiki/Ian_Jones-Quartey",
-        "pageid": 1427769,
-        "matched_query": "Ian Jones"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/East_Linton_railway_station"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 12817,
@@ -80643,15 +80441,8 @@
         "attribution": "&copy; Nick Harrison on Flickr CC BY-NC-SA 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Tin Pan Alley",
-        "url": "https://en.wikipedia.org/wiki/Tin_Pan_Alley",
-        "pageid": 245614,
-        "matched_query": "Tin Pan Alley"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Tin_Pan_Alley"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 50837,
@@ -82585,21 +82376,8 @@
         "attribution": "&copy; Nick Harrison on Flickr CC BY-NC-SA 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Holme Hale",
-        "url": "https://en.wikipedia.org/wiki/Holme_Hale",
-        "pageid": 16758585,
-        "matched_query": "Pte. Albert Reginald Twyford"
-      },
-      {
-        "title": "Evesham",
-        "url": "https://en.wikipedia.org/wiki/Evesham",
-        "pageid": 191460,
-        "matched_query": "Albert Reginald Twyford"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Holme_Hale"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 49462,
@@ -83280,15 +83058,8 @@
         "attribution": "&copy; Spudgun67 on Wikimedia Commons CC BY-SA 4.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Haberdashers' Adams",
-        "url": "https://en.wikipedia.org/wiki/Haberdashers%27_Adams",
-        "pageid": 277171,
-        "matched_query": "Haberdashers Place"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Haberdashers%27_Adams"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 50874,
@@ -83746,33 +83517,8 @@
         "attribution": "&copy; terenceeden on Flickr CC BY-NC-SA 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Grand Brighton Hotel",
-        "url": "https://en.wikipedia.org/wiki/Grand_Brighton_Hotel",
-        "pageid": 4946723,
-        "matched_query": "Old Bedford Hotel bombing"
-      },
-      {
-        "title": "German bombing of Britain, 1914–1918",
-        "url": "https://en.wikipedia.org/wiki/German_bombing_of_Britain,_1914%E2%80%931918",
-        "pageid": 10560643,
-        "matched_query": "German bombing of Britain, 1914–1918"
-      },
-      {
-        "title": "Chronology of Provisional Irish Republican Army actions (1970–1979)",
-        "url": "https://en.wikipedia.org/wiki/Chronology_of_Provisional_Irish_Republican_Army_actions_(1970%E2%80%931979)",
-        "pageid": 3946427,
-        "matched_query": "Old Bedford Hotel bombing and German bombing of Britain"
-      },
-      {
-        "title": "World War I",
-        "url": "https://en.wikipedia.org/wiki/World_War_I",
-        "pageid": 4764461,
-        "matched_query": "1914–1918"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Grand_Brighton_Hotel"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 41100,
@@ -84192,15 +83938,8 @@
         "attribution": "&copy; Dcs57 on Wikimedia Commons CC BY-SA 4.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "California Exposition",
-        "url": "https://en.wikipedia.org/wiki/California_Exposition",
-        "pageid": 25065046,
-        "matched_query": "On this site stood the Historic May Fair"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/California_Exposition"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 4868,
@@ -84406,15 +84145,8 @@
         "attribution": "&copy; Dcs57 on Wikimedia Commons CC BY 4.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "St James' Church, Sydney",
-        "url": "https://en.wikipedia.org/wiki/St_James%27_Church,_Sydney",
-        "pageid": 1696369,
-        "matched_query": "ST.PETER'S CHURCH One of the last churches built for the Church of England in th"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/St_James%27_Church,_Sydney"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 133,
@@ -91608,27 +91340,8 @@
         "attribution": "&copy; Spudgun67 on Wikimedia Commons CC BY-SA 4.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Copenhagen",
-        "url": "https://en.wikipedia.org/wiki/Copenhagen",
-        "pageid": 5166,
-        "matched_query": "Copenhagen House, London"
-      },
-      {
-        "title": "Metropolitan Cattle Market",
-        "url": "https://en.wikipedia.org/wiki/Metropolitan_Cattle_Market",
-        "pageid": 2662767,
-        "matched_query": "Caledonian Market"
-      },
-      {
-        "title": "Copenhagen Opera House",
-        "url": "https://en.wikipedia.org/wiki/Copenhagen_Opera_House",
-        "pageid": 2672956,
-        "matched_query": "Copenhagen House"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Copenhagen"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 1141,
@@ -91799,15 +91512,8 @@
         "attribution": "&copy; Nick Harrison on Flickr CC BY-NC-SA 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Blackfriars Priory School",
-        "url": "https://en.wikipedia.org/wiki/Blackfriars_Priory_School",
-        "pageid": 4721774,
-        "matched_query": "Priory of the Blackfriars"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Blackfriars_Priory_School"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 53588,
@@ -92660,15 +92366,8 @@
         "attribution": "&copy; Matt Brown on Flickr CC BY 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Warkworth Castle",
-        "url": "https://en.wikipedia.org/wiki/Warkworth_Castle",
-        "pageid": 30322770,
-        "matched_query": "Warkworth House"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Warkworth_Castle"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 53746,
@@ -96110,21 +95809,8 @@
         "attribution": "&copy; Spudgun67 on Wikimedia Commons CC BY-SA 4.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Macau Fisherman's Wharf",
-        "url": "https://en.wikipedia.org/wiki/Macau_Fisherman%27s_Wharf",
-        "pageid": 3613510,
-        "matched_query": "Palace Wharf"
-      },
-      {
-        "title": "List of tallest buildings and structures in London",
-        "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_and_structures_in_London",
-        "pageid": 180342,
-        "matched_query": "Palace Wharf and George Jackson & Sons"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Macau_Fisherman%27s_Wharf"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 56140,
@@ -97486,15 +97172,8 @@
     "thumbnail_url": null,
     "people": [],
     "photos": [],
-    "wikipedia_links": [
-      {
-        "title": "Newport, Wales",
-        "url": "https://en.wikipedia.org/wiki/Newport,_Wales",
-        "pageid": 338052,
-        "matched_query": "Hillfield Park Golden Jubilee Garden Award, 3 June 2002"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Newport,_Wales"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 55764,
@@ -97716,21 +97395,8 @@
         "attribution": "&copy; Spudgun67 on Wikimedia Commons CC BY-SA 4.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Vincent's Club",
-        "url": "https://en.wikipedia.org/wiki/Vincent%27s_Club",
-        "pageid": 26353236,
-        "matched_query": "Vincent's"
-      },
-      {
-        "title": "St. Vincent (musician)",
-        "url": "https://en.wikipedia.org/wiki/St._Vincent_(musician)",
-        "pageid": 402052,
-        "matched_query": "St Vincent's"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Vincent%27s_Club"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 40336,
@@ -97848,15 +97514,8 @@
         "attribution": "&copy; Simon Harriyott on Flickr CC BY 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "New Mexico",
-        "url": "https://en.wikipedia.org/wiki/New_Mexico",
-        "pageid": 21649,
-        "matched_query": "Chuck Berry\r\nDined here.\r\nThen did a runner.\r\n25th February 1995."
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/New_Mexico"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 30954,
@@ -98621,15 +98280,8 @@
         "attribution": "&copy; Simon Harriyott on Flickr CC BY 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Isle of Wight",
-        "url": "https://en.wikipedia.org/wiki/Isle_of_Wight",
-        "pageid": 15102,
-        "matched_query": "The Angelic Built in 1817 Named after the film 'The Angelic Conversation' by act"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Isle_of_Wight"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 5312,
@@ -99885,15 +99537,8 @@
         "attribution": "&copy; Nick Harrison on Flickr CC BY-NC-SA 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Great storm of 1703",
-        "url": "https://en.wikipedia.org/wiki/Great_storm_of_1703",
-        "pageid": 804429,
-        "matched_query": "Great storm"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Great_storm_of_1703"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 6148,
@@ -109322,27 +108967,8 @@
         "attribution": "&copy; Spudgun67 on Wikimedia Commons CC BY-SA 4.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Kirkcaldy railway station",
-        "url": "https://en.wikipedia.org/wiki/Kirkcaldy_railway_station",
-        "pageid": 4331023,
-        "matched_query": "Gerald Road Police Station"
-      },
-      {
-        "title": "Paul Condon, Baron Condon",
-        "url": "https://en.wikipedia.org/wiki/Paul_Condon,_Baron_Condon",
-        "pageid": 3489935,
-        "matched_query": "Paul Condon"
-      },
-      {
-        "title": "Kent Police",
-        "url": "https://en.wikipedia.org/wiki/Kent_Police",
-        "pageid": 3509773,
-        "matched_query": "Gerald Road Police Station and Paul Condon"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Kirkcaldy_railway_station"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 6098,
@@ -111632,21 +111258,8 @@
         "attribution": "&copy; Nick Harrison on Flickr CC BY-NC-SA 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Wilton House",
-        "url": "https://en.wikipedia.org/wiki/Wilton_House",
-        "pageid": 347729,
-        "matched_query": "George William Wilton"
-      },
-      {
-        "title": "Wilton, Connecticut",
-        "url": "https://en.wikipedia.org/wiki/Wilton,_Connecticut",
-        "pageid": 108700,
-        "matched_query": "Wiltons"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Wilton_House"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 44758,
@@ -113197,15 +112810,8 @@
         "attribution": "&copy; Chris Downer on Geograph CC BY-SA 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Stratford-upon-Avon",
-        "url": "https://en.wikipedia.org/wiki/Stratford-upon-Avon",
-        "pageid": 58882,
-        "matched_query": "Stratford"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Stratford-upon-Avon"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 310,
@@ -118987,15 +118593,8 @@
         "attribution": "&copy; Nick Harrison on Flickr All Rights Reserved"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Richmond station (California)",
-        "url": "https://en.wikipedia.org/wiki/Richmond_station_(California)",
-        "pageid": 2203813,
-        "matched_query": "Richmond Station"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Richmond_station_(California)"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 78284,
@@ -120413,15 +120012,8 @@
         "attribution": "&copy; Spudgun67 on Wikimedia Commons CC BY-SA 4.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Edmonton",
-        "url": "https://en.wikipedia.org/wiki/Edmonton",
-        "pageid": 95405,
-        "matched_query": "Edmonton Local Board Of Health"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Edmonton"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 6424,
@@ -120730,15 +120322,8 @@
         "attribution": "&copy; Nick Harrison on Flickr All Rights Reserved"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "East Thanet",
-        "url": "https://en.wikipedia.org/wiki/East_Thanet",
-        "pageid": 6534931,
-        "matched_query": "Thanet House"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/East_Thanet"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 149,
