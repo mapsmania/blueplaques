@@ -37635,12 +37635,6 @@
         "url": "https://en.wikipedia.org/wiki/John_Simon_(pathologist)",
         "pageid": 16908418,
         "matched_query": "John Simon KCB FRS FRCS"
-      },
-      {
-        "title": "Sid Vicious",
-        "url": "https://en.wikipedia.org/wiki/Sid_Vicious",
-        "pageid": 158287,
-        "matched_query": "John Simon"
       }
     ],
     "wikipedia_url": "https://en.wikipedia.org/wiki/John_Simon_(pathologist)"
@@ -38246,12 +38240,6 @@
         "url": "https://en.wikipedia.org/wiki/Vivian_Forbes",
         "pageid": 49195789,
         "matched_query": "Vivian Forbes"
-      },
-      {
-        "title": "Other Worlds Than These",
-        "url": "https://en.wikipedia.org/wiki/Other_Worlds_Than_These",
-        "pageid": 78896407,
-        "matched_query": "and 3 others"
       }
     ],
     "wikipedia_url": "https://en.wikipedia.org/wiki/Charles_Ricketts"
@@ -48620,15 +48608,8 @@
         "attribution": "&copy; Nick Harrison on Flickr CC BY-NC-SA 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Alan Herbert Glasser",
-        "url": "https://en.wikipedia.org/wiki/Alan_Herbert_Glasser",
-        "pageid": 70749560,
-        "matched_query": "Alan Herbert"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Alan_Herbert_Glasser"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 55141,
@@ -56963,12 +56944,6 @@
         "matched_query": "Joseph Banks GCB PRS 1st Baronet"
       },
       {
-        "title": "Robert Browning",
-        "url": "https://en.wikipedia.org/wiki/Robert_Browning",
-        "pageid": 61180,
-        "matched_query": "Robert Brown"
-      },
-      {
         "title": "David Don",
         "url": "https://en.wikipedia.org/wiki/David_Don",
         "pageid": 1238324,
@@ -56979,12 +56954,6 @@
         "url": "https://en.wikipedia.org/wiki/Linnean_Society_of_London",
         "pageid": 333488,
         "matched_query": "The Linnean Society"
-      },
-      {
-        "title": "Boogiepop and Others",
-        "url": "https://en.wikipedia.org/wiki/Boogiepop_and_Others",
-        "pageid": 5634338,
-        "matched_query": "and 2 others"
       }
     ],
     "wikipedia_url": "https://en.wikipedia.org/wiki/Joseph_Banks"
@@ -62827,15 +62796,8 @@
         "attribution": "&copy; Spudgun67 on Wikimedia Commons CC BY-SA 4.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Mike Rogers (Michigan politician)",
-        "url": "https://en.wikipedia.org/wiki/Mike_Rogers_(Michigan_politician)",
-        "pageid": 412632,
-        "matched_query": "Joseph Rogers"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Mike_Rogers_(Michigan_politician)"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 431,
@@ -90635,21 +90597,8 @@
         "attribution": "&copy; Spudgun67 on Flickr CC BY 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Buchanan Medal",
-        "url": "https://en.wikipedia.org/wiki/Buchanan_Medal",
-        "pageid": 4625592,
-        "matched_query": "Sydney Copeman KStJ FRS FRCP"
-      },
-      {
-        "title": "Sydney Copeman",
-        "url": "https://en.wikipedia.org/wiki/Sydney_Copeman",
-        "pageid": 6452480,
-        "matched_query": "Sydney Copeman"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Buchanan_Medal"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 367,
@@ -120275,21 +120224,8 @@
         "attribution": "&copy; Nick Harrison on Flickr All Rights Reserved"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Michael Pitt-Rivers",
-        "url": "https://en.wikipedia.org/wiki/Michael_Pitt-Rivers",
-        "pageid": 27757175,
-        "matched_query": "Lt Gen Augustus Pitt Rivers"
-      },
-      {
-        "title": "Augustus Pitt Rivers",
-        "url": "https://en.wikipedia.org/wiki/Augustus_Pitt_Rivers",
-        "pageid": 50695,
-        "matched_query": "Augustus Pitt Rivers"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Michael_Pitt-Rivers"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 9134,
