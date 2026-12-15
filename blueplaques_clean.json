@@ -6289,15 +6289,8 @@
         "attribution": "&copy; kenjonbro on Flickr CC BY-NC-SA 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Thomas Tallis",
-        "url": "https://en.wikipedia.org/wiki/Thomas_Tallis",
-        "pageid": 255813,
-        "matched_query": "John Tallis"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Thomas_Tallis"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 7444,
@@ -8481,15 +8474,8 @@
         "attribution": "&copy; Spudgun67 on Wikimedia Commons CC BY-SA 4.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "John Ireland",
-        "url": "https://en.wikipedia.org/wiki/John_Ireland",
-        "pageid": 1497886,
-        "matched_query": "John Ireland"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/John_Ireland"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 220,
@@ -8846,15 +8832,8 @@
         "attribution": "&copy; Nick Harrison on Flickr CC BY-NC-SA 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Stanley (drinkware company)",
-        "url": "https://en.wikipedia.org/wiki/Stanley_(drinkware_company)",
-        "pageid": 20085785,
-        "matched_query": "William Stanley"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Stanley_(drinkware_company)"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 96,
@@ -38665,18 +38644,6 @@
         "url": "https://en.wikipedia.org/wiki/Miss_Cicely_Alexander",
         "pageid": 84401967,
         "matched_query": "William Cleverly Alexander"
-      },
-      {
-        "title": "Duke of Westminster",
-        "url": "https://en.wikipedia.org/wiki/Duke_of_Westminster",
-        "pageid": 242728,
-        "matched_query": "Richard Grosvenor"
-      },
-      {
-        "title": "Boogiepop and Others",
-        "url": "https://en.wikipedia.org/wiki/Boogiepop_and_Others",
-        "pageid": 5634338,
-        "matched_query": "and 2 others"
       }
     ],
     "wikipedia_url": "https://en.wikipedia.org/wiki/Lady_Mary_Coke"
@@ -41743,15 +41710,8 @@
         "attribution": "&copy; Spudgun67 on Wikimedia Commons CC BY-SA 4.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Richard Bright (actor)",
-        "url": "https://en.wikipedia.org/wiki/Richard_Bright_(actor)",
-        "pageid": 3119904,
-        "matched_query": "Richard Bright"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Richard_Bright_(actor)"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 1097,
@@ -75918,12 +75878,6 @@
         "url": "https://en.wikipedia.org/wiki/George_Robinson,_1st_Marquess_of_Ripon",
         "pageid": 350700,
         "matched_query": "Marquess Earl George Robinson"
-      },
-      {
-        "title": "George Robinson (actor)",
-        "url": "https://en.wikipedia.org/wiki/George_Robinson_(actor)",
-        "pageid": 68564877,
-        "matched_query": "George Robinson"
       }
     ],
     "wikipedia_url": "https://en.wikipedia.org/wiki/George_Robinson,_1st_Marquess_of_Ripon"
@@ -79105,21 +79059,8 @@
         "attribution": "&copy; Spudgun67 on Flickr CC BY 2.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Kendall Taylor",
-        "url": "https://en.wikipedia.org/wiki/Kendall_Taylor",
-        "pageid": 41541629,
-        "matched_query": "Henry Wood CH FRCM"
-      },
-      {
-        "title": "Henry Wood",
-        "url": "https://en.wikipedia.org/wiki/Henry_Wood",
-        "pageid": 180714,
-        "matched_query": "Henry Wood"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Kendall_Taylor"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 6176,
@@ -82994,12 +82935,6 @@
         "url": "https://en.wikipedia.org/wiki/John_Russell,_1st_Earl_Russell",
         "pageid": 167859,
         "matched_query": "Earl John Russell"
-      },
-      {
-        "title": "John Russell (actor)",
-        "url": "https://en.wikipedia.org/wiki/John_Russell_(actor)",
-        "pageid": 1680363,
-        "matched_query": "John Russell"
       }
     ],
     "wikipedia_url": "https://en.wikipedia.org/wiki/John_Russell,_1st_Earl_Russell"
@@ -98433,15 +98368,8 @@
         "attribution": "&copy; Spudgun67 on Wikimedia Commons CC BY-SA 4.0"
       }
     ],
-    "wikipedia_links": [
-      {
-        "title": "Edward Wood, 1st Earl of Halifax",
-        "url": "https://en.wikipedia.org/wiki/Edward_Wood,_1st_Earl_of_Halifax",
-        "pageid": 224891,
-        "matched_query": "Rt Hon. Earl Viscount Stanley Baldwin KG PC"
-      }
-    ],
-    "wikipedia_url": "https://en.wikipedia.org/wiki/Edward_Wood,_1st_Earl_of_Halifax"
+    "wikipedia_links": [],
+    "wikipedia_url": null
   },
   {
     "id": 50796,
